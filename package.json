@@ -157,10 +157,10 @@
     "version-packages": "changeset version && node scripts/sync-readme-version.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@biomejs/js-api": "6.1.0",
-    "@biomejs/wasm-nodejs": "2.6.9",
-    "@changesets/changelog-github": "^1.0.1",
+    "@biomejs/wasm-nodejs": "2.6.10",
+    "@changesets/changelog-github": "^2.0.0",
     "@changesets/cli": "^3.0.3",
     "@commitlint/cli": "^21.0.0",
     "@commitlint/config-conventional": "^21.0.0",
@@ -193,7 +193,7 @@
   "peerDependencies": {
     "react": ">=18"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.28.0",
   "devEngines": {
     "runtime": {
       "name": "node",
