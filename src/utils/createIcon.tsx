@@ -36,8 +36,7 @@ export type IconComponent<P extends object = NoExtraProps> =
 
 /** A `viewBox`, or a function of the extra props that returns one. */
 export type IconViewBox<P extends object> =
-  | string
-  | ((props: Readonly<P>) => string);
+  string | ((props: Readonly<P>) => string);
 
 /**
  * What the implementation sees of the props: the extra props `P` are only

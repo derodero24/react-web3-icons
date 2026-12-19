@@ -224,9 +224,4 @@ export const chainVariants: readonly string[] = [
  * the requested variant renders `fallback`.
  */
 export type ChainVariant =
-  | 'colored'
-  | 'mono'
-  | 'Circle'
-  | 'CircleMono'
-  | 'Square'
-  | 'SquareMono';
+  'colored' | 'mono' | 'Circle' | 'CircleMono' | 'Square' | 'SquareMono';

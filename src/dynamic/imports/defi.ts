@@ -88,9 +88,4 @@ export const defiVariants: readonly string[] = [
  * the requested variant renders `fallback`.
  */
 export type DefiVariant =
-  | 'colored'
-  | 'mono'
-  | 'Circle'
-  | 'CircleMono'
-  | 'Square'
-  | 'SquareMono';
+  'colored' | 'mono' | 'Circle' | 'CircleMono' | 'Square' | 'SquareMono';

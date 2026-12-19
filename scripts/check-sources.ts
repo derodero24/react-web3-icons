@@ -135,12 +135,7 @@ export interface Probe {
 }
 
 export type Verdict =
-  | 'ok'
-  | 'broken'
-  | 'moved'
-  | 'webpage'
-  | 'failing'
-  | 'blocked';
+  'ok' | 'broken' | 'moved' | 'webpage' | 'failing' | 'blocked';
 
 /** Extensions of the files a source cites (artwork, documents, kit archives). */
 const FILE_EXTENSIONS = new Set([
