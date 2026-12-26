@@ -10,6 +10,14 @@ allowBuilds:
   lefthook: true
   sharp: true
 
+# svgo 4.1.0 (the latest) pins css-select ^6 and css-what ^7, which bring
+# domutils 3 and css-what 7 with advisories fixed only in domutils 4.1 and
+# css-what 8.1. css-select 7 keeps the API svgo uses (selectAll, selectOne,
+# is with a custom adapter). Drop these once svgo depends on css-select 7.
+overrides:
+  svgo>css-select: ^7.0.0
+  svgo>css-what: ^8.1.0
+
 # Resolve only versions published at least 3 days (4320 minutes) ago, the
 # same wait as minimumReleaseAge in renovate.json.
 minimumReleaseAge: 4320
