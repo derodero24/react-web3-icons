@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Tusd",
+  "kind": "icon",
+  "source": [
+    "https://tusd.io/imgs/tusd_logo.svg (official site logo)"
+  ],
+  "notes": [
+    "Colored: the official tusd_logo.svg of tusd.io unchanged (the white T on a #1A5AFF disc drawn as a 40x40 rect with rx 20); it matches the token image on CoinGecko (checked 2026-12-27)",
+    "Mono: the disc in currentColor with the T knocked out (evenodd)"
+  ],
+  "variants": {
+    "": {
+      "file": "tusd.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "tusd.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "TUSD"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Usdtb",
+  "kind": "icon",
+  "source": [
+    "https://ethena.fi/shared/usdtb.svg (official site, the same path family as icons/coin/usde.json's usde.svg)"
+  ],
+  "notes": [
+    "Colored: the official usdtb.svg unchanged (a white disc with a #111111 rim line under a #FAFAFA to #E3E3E3 radial highlight at 0.7 opacity, a #F4F4F4 to #BEBEBE rim stroke, and the black side arcs and $), with its gradient ids renamed; placed on the 64 grid as a container",
+    "Mono: the disc (out to the rim stroke) in currentColor with the four arcs and the $ of the same paths knocked out (evenodd), like UsdeMono; the highlight, the rim gradient and the thin rim line are shading and are dropped"
+  ],
+  "variants": {
+    "": {
+      "file": "usdtb.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "usdtb.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "USDTB"
+  ]
+}
