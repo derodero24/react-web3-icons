@@ -304,6 +304,21 @@ import { ChainIcon, CoinIcon, WalletIcon, ExchangeIcon, DefiIcon, DexIcon, Bridg
 
 `ChainIcon` takes `chainId`, `name`, or both; without either it is a type error. `chainId` takes precedence over `name`; an unknown `chainId` falls back to `name`, so `<ChainIcon chainId={chain.id} name={chain.slug} />` still renders for chains without a registered ID.
 
+#### Coins by contract address
+
+Token lists, wallet balances and indexer APIs identify a token by its chain and contract address; its symbol is display text that any token can copy. `CoinIcon` also takes `address` with `chainId` (EVM) or `chain` (a chain slug, as for `ChainIcon`), and uses `symbol`, when given, for an address it does not know:
+
+```tsx
+<CoinIcon chainId={8453} address="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" />  // USDC on Base
+<CoinIcon chain="solana" address="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" /> // USDC on Solana
+<CoinIcon chainId={chain.id} address={token.address} symbol={token.symbol} />      // ticker as the fallback
+```
+
+- **Matching:** hex addresses (EVM, Sui, Aptos) match in any letter case; others, such as Solana's base58 addresses, must match exactly.
+- **Types:** an `address` without `chainId` or `chain` is a type error, because one address can be different tokens on different chains.
+- **Loading:** the addresses load per chain, in their own chunk, together with the icon.
+- **Coverage:** the package lists only the contracts each issuer publishes itself (no bridged copies such as USDC.e). See `COIN_ADDRESS_TO_NAME` in the [metadata lookups](#metadata-lookups) for the current list.
+
 #### Identifiers
 
 An identifier resolves through the lookup keys of the [metadata maps](#metadata-lookups) (slugs, tickers, chain IDs). Both sides are normalized the same way — lowercased, with whitespace, `.`, `-` and `_` removed — so `'Arbitrum Nova'`, `'arbitrum_nova'` and `'arbitrum-nova'` are the same key, as are `'Ether.fi'` / `'etherfi'`, `'Crypto.com'` / `'cryptocom'` and `'eth'` / `'ETH'`. No two keys of a category normalize alike, so an identifier never matches more than one icon.
@@ -365,6 +380,8 @@ The `react-web3-icons/meta` subpath exports lookup maps for resolving icons by c
 | `ORACLE_SLUG_TO_NAME` | Lowercased slug (`'pyth'`, …) | Oracle icon base name | `'pyth'` → `'Pyth'` |
 
 Each map exports a corresponding type (`ChainId`, `ChainSlug`, `Ticker`, `WalletSlug`, `ExchangeSlug`, `DefiSlug`, `DexSlug`, `BridgeSlug`, `OracleSlug`) for type-safe key access.
+
+`COIN_ADDRESS_TO_NAME` is nested one level deeper: chain icon base name (what `CHAIN_ID_TO_NAME` or `CHAIN_SLUG_TO_NAME` returns) → contract address → coin icon base name, for example `COIN_ADDRESS_TO_NAME.Base['0x833589fcd6edb6e08f4c7c32d4f71b54bda02913']` → `'Usdc'`. Hex addresses are stored lowercase, so lowercase a hex address before the lookup; other addresses are stored as written. `CoinAddressChain` is the type of its chain keys.
 
 The [dynamic components](#dynamic-icon-components) use these maps internally, so `<ChainIcon chainId={chain.id} />` or `<CoinIcon symbol={token.symbol} />` is usually all you need. Use the maps directly when you need to render synchronously, without `Suspense`. In a Server Component the namespace imports below cost nothing on the client, because the icons render to HTML on the server.
 

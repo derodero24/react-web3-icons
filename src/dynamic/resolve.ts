@@ -9,7 +9,9 @@ import {
   TICKER_TO_COIN,
   WALLET_SLUG_TO_NAME,
 } from '../meta';
-import { normalizeKey } from './normalize';
+import type { DeferredTarget } from './DynamicIcon';
+import { coinAddressImports } from './imports/coin-addresses';
+import { normalizeAddress, normalizeKey } from './normalize';
 
 /**
  * Resolves an identifier to the export name of its icon (the lookup target,
@@ -72,4 +74,36 @@ export function resolveChain(props: {
   readonly name?: unknown;
 }): string | undefined {
   return resolveChainId(props.chainId) ?? resolveChainSlug(props.name);
+}
+
+/**
+ * `<CoinIcon>`: by contract address on a chain (`chainId`, else `chain`),
+ * then by `symbol`. The address tables load per chain, so an address on a
+ * chain with a table resolves to a {@link DeferredTarget}, which falls back
+ * to `symbol` when the address is not in the table. Without an address, or
+ * on a chain without a table, `symbol` resolves right away.
+ */
+export function resolveCoin(props: {
+  readonly symbol?: unknown;
+  readonly address?: unknown;
+  readonly chainId?: unknown;
+  readonly chain?: unknown;
+}): string | DeferredTarget | undefined {
+  const bySymbol = resolveTicker(props.symbol);
+  const chain = resolveChain({ chainId: props.chainId, name: props.chain });
+  const loadTable =
+    chain !== undefined && Object.hasOwn(coinAddressImports, chain)
+      ? coinAddressImports[chain]
+      : undefined;
+  if (typeof props.address !== 'string' || loadTable === undefined) {
+    return bySymbol;
+  }
+  const address = normalizeAddress(props.address);
+  return {
+    key: `${chain} ${address} ${bySymbol ?? ''}`,
+    load: () =>
+      loadTable().then(({ addresses }) =>
+        Object.hasOwn(addresses, address) ? addresses[address] : bySymbol,
+      ),
+  };
 }

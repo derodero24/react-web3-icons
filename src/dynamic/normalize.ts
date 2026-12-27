@@ -15,3 +15,17 @@
 export function normalizeKey(key: string): string {
   return key.toLowerCase().replace(/[\s._-]+/g, '');
 }
+
+/**
+ * The normalization of a contract address, applied to the address a
+ * dynamic lookup receives and to the keys of `COIN_ADDRESS_TO_NAME` alike:
+ * a hex address (`0x` and hex digits only, as on EVM chains, Sui and
+ * Aptos) is case-insensitive and lowercased; anything else (base58 on
+ * Solana and Tron, `0x2::sui::SUI` coin types) is matched exactly.
+ *
+ * Unlike {@link normalizeKey} it keeps `.`, `-` and `_`, which are part of
+ * some identifiers (`usdt.tether-token.near`).
+ */
+export function normalizeAddress(address: string): string {
+  return /^0x[0-9a-f]+$/i.test(address) ? address.toLowerCase() : address;
+}

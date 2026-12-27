@@ -303,9 +303,10 @@ const NAME_LOOKUPS = [
   Readonly<Record<string, string>>,
 ])[];
 
-/** The generated maps, by name. */
+/** The generated flat lookup maps, by name (the nested address map aside). */
+const { COIN_ADDRESS_TO_NAME: _addresses, ...lookupMaps } = meta;
 const GENERATED_MAPS = new Map<string, Readonly<Record<string, string>>>(
-  Object.entries(meta),
+  Object.entries(lookupMaps),
 );
 
 const units = CATEGORIES.flatMap(category => loadCategory(ICONS, category));

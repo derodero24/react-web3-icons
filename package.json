@@ -146,6 +146,7 @@
     "prepublishOnly": "pnpm run build",
     "optimize:svg": "svgo --config svgo.config.js",
     "showcase": "node scripts/render-showcase.ts",
+    "check:addresses": "node scripts/check-addresses.ts",
     "check:svgo": "node scripts/check-svgo.ts",
     "size": "size-limit",
     "start": "tsdown --watch",
@@ -166,6 +167,7 @@
     "@commitlint/config-conventional": "^21.0.0",
     "@iconify/tools": "^5.0.14",
     "@iconify/utils": "^3.1.4",
+    "@noble/hashes": "^2.5.1",
     "@size-limit/esbuild": "^14.1.0",
     "@size-limit/esbuild-why": "^14.1.0",
     "@size-limit/file": "^14.1.0",
@@ -302,6 +304,12 @@
       "name": "meta",
       "path": "dist/meta/index.mjs",
       "limit": "4 KB"
+    },
+    {
+      "name": "meta: one lookup map (tree-shaken, without the coin addresses)",
+      "path": "dist/meta/index.mjs",
+      "import": "{ TICKER_TO_COIN }",
+      "limit": "2 KB"
     },
     {
       "name": "dynamic (worst case: bundler without code splitting)",

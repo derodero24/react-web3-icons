@@ -331,6 +331,102 @@ describe('createDynamicIcon', () => {
   });
 });
 
+/**
+ * A dynamic icon whose every input resolves to a deferred target with the
+ * key `key`, loaded by `load` (like `<CoinIcon address>`).
+ */
+function deferredIcon(
+  imports: IconImports,
+  load: () => Promise<string | undefined>,
+  key = 'k',
+) {
+  return createDynamicIcon<TestProps>({
+    displayName: 'TestIcon',
+    resolve: () => ({ key, load }),
+    imports,
+    variants: ['Circle'],
+    identifiers: ['name'],
+  });
+}
+
+describe('deferred targets', () => {
+  it('render the icon the loaded table names, in the requested variant', async () => {
+    const load = vi.fn(() => Promise.resolve<string | undefined>('Stub'));
+    const Icon = deferredIcon(
+      { StubMono: () => Promise.resolve({ StubMono: StubIcon }) },
+      load,
+      'mono-key',
+    );
+    const { container, rerender } = await render(
+      createElement(Icon, { name: 'a', variant: 'mono', fallback }),
+    );
+    expect(container.querySelector('svg[data-stub]')).not.toBeNull();
+    await rerender(createElement(Icon, { name: 'b', variant: 'mono' }));
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  it('render the fallback for good when the table has no icon', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(noop);
+    const load = vi.fn(() => Promise.resolve<string | undefined>(undefined));
+    const Icon = deferredIcon({}, load, 'none-key');
+    const { container, rerender } = await render(
+      createElement(Icon, { name: 'deferred-none', fallback }),
+    );
+    expect(container.textContent).toBe('fallback');
+    await rerender(createElement(Icon, { name: 'deferred-none', fallback }));
+    expect(container.textContent).toBe('fallback');
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls).toEqual([
+      [
+        '[react-web3-icons] TestIcon: no icon for name="deferred-none"; rendering the fallback.',
+      ],
+    ]);
+  });
+
+  it('render the fallback when the named icon lacks the variant', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(noop);
+    const Icon = deferredIcon(
+      { Deferred: () => Promise.resolve({ Deferred: StubIcon }) },
+      () => Promise.resolve('Deferred'),
+      'variant-key',
+    );
+    const { container } = await render(
+      createElement(Icon, { name: 'a', variant: 'Circle', fallback }),
+    );
+    expect(container.textContent).toBe('fallback');
+    expect(warn.mock.calls).toEqual([
+      [
+        '[react-web3-icons] TestIcon: Deferred has no "Circle" variant; rendering the fallback.',
+      ],
+    ]);
+  });
+
+  it('retry a table that failed to load', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(noop);
+    const error = new Error('table failed');
+    const load = vi
+      .fn<() => Promise<string | undefined>>()
+      .mockRejectedValueOnce(error)
+      .mockResolvedValue('Stub');
+    const Icon = deferredIcon(
+      { Stub: () => Promise.resolve({ Stub: StubIcon }) },
+      load,
+      'retry-key',
+    );
+    const { container, rerender } = await render(
+      createElement(Icon, { name: 'a', fallback }),
+    );
+    expect(container.textContent).toBe('fallback');
+    expect(warn).toHaveBeenCalledWith(
+      '[react-web3-icons] TestIcon: loading icon "retry-key " failed; rendering the fallback until a later render retries.',
+      error,
+    );
+    await rerender(createElement(Icon, { name: 'b', fallback }));
+    expect(load).toHaveBeenCalledTimes(2);
+    expect(container.querySelector('svg[data-stub]')).not.toBeNull();
+  });
+});
+
 describe('variantSuffix', () => {
   const variants = ['Circle', 'CircleMono'];
 

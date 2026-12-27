@@ -16,7 +16,7 @@ import {
   EthereumCircle,
   EthereumMono,
 } from '../src/chain';
-import { BtcCircleMono, Eth, EthMono } from '../src/coin';
+import { BtcCircleMono, Eth, EthMono, Usdc, UsdcMono } from '../src/coin';
 import { Aave, AaveMono } from '../src/defi';
 import { Uniswap, UniswapMono } from '../src/dex';
 import * as dynamic from '../src/dynamic';
@@ -225,13 +225,56 @@ describeDynamicIcon<dynamic.ChainIconProps>('ChainIcon', dynamic.ChainIcon, {
   imports: chainImports,
 });
 
-describeDynamicIcon('CoinIcon', dynamic.CoinIcon, {
+describeDynamicIcon<dynamic.CoinIconAnyProps>('CoinIcon', dynamic.CoinIcon, {
   props: { symbol: 'ETH' },
   unknownProps: { symbol: 'NOT-A-COIN' },
   exportName: 'Eth',
   icon: Eth,
   monoIcon: EthMono,
   imports: coinImports,
+});
+
+describe('CoinIcon by contract address', () => {
+  const UsdcBase = '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';
+  const markup = (element: ReactElement) => renderToStaticMarkup(element);
+
+  async function renderCoin(props: dynamic.CoinIconAnyProps) {
+    await import('../src/dynamic/imports/addresses/Base');
+    await preload(coinImports, 'Usdc');
+    await preload(coinImports, 'UsdcMono');
+    await preload(coinImports, 'Eth');
+    const { container, root } = mount();
+    await act(() => {
+      root.render(<dynamic.CoinIcon {...props} />);
+    });
+    // The address table and the icon load in two steps.
+    await act(() => Promise.resolve());
+    return container;
+  }
+
+  it('renders the coin of an address on a chain', async () => {
+    const container = await renderCoin({ chainId: 8453, address: UsdcBase });
+    expect(container.innerHTML).toBe(markup(<Usdc />));
+  });
+
+  it('renders the variant and forwards icon props', async () => {
+    const container = await renderCoin({
+      chain: 'base',
+      address: UsdcBase,
+      variant: 'mono',
+      width: 20,
+    });
+    expect(container.innerHTML).toBe(markup(<UsdcMono width={20} />));
+  });
+
+  it('falls back to the symbol for an unknown address', async () => {
+    const container = await renderCoin({
+      chainId: 8453,
+      address: '0x0000000000000000000000000000000000000001',
+      symbol: 'ETH',
+    });
+    expect(container.innerHTML).toBe(markup(<Eth />));
+  });
 });
 
 describeDynamicIcon('WalletIcon', dynamic.WalletIcon, {
