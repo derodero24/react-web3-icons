@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Ekubo",
+  "source": [
+    "re-export of Ekubo — see src/dex/Ekubo.tsx"
+  ],
+  "notes": [
+    "The EKUBO token logo is the Ekubo mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the dex icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../dex/Ekubo",
+    "exports": [
+      {
+        "of": "Ekubo",
+        "as": "Ekubo"
+      },
+      {
+        "of": "EkuboMono",
+        "as": "EkuboMono"
+      }
+    ]
+  },
+  "tickers": [
+    "EKUBO"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Hop",
+  "source": [
+    "re-export of HopProtocol — see src/bridge/HopProtocol.tsx"
+  ],
+  "notes": [
+    "The HOP token logo is the HopProtocol mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the bridge icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../bridge/HopProtocol",
+    "exports": [
+      {
+        "of": "HopProtocol",
+        "as": "Hop"
+      },
+      {
+        "of": "HopProtocolMono",
+        "as": "HopMono"
+      }
+    ]
+  },
+  "tickers": [
+    "HOP"
+  ]
+}

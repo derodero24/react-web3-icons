@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Tnsr",
+  "source": [
+    "re-export of Tensor — see src/marketplace/Tensor.tsx"
+  ],
+  "notes": [
+    "The TNSR token logo is the Tensor mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the marketplace icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../marketplace/Tensor",
+    "exports": [
+      {
+        "of": "Tensor",
+        "as": "Tnsr"
+      },
+      {
+        "of": "TensorMono",
+        "as": "TnsrMono"
+      }
+    ]
+  },
+  "tickers": [
+    "TNSR"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Ens",
+  "source": [
+    "re-export of Ens — see src/domain/Ens.tsx"
+  ],
+  "notes": [
+    "The ENS token logo is the Ens mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the domain icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../domain/Ens",
+    "exports": [
+      {
+        "of": "Ens",
+        "as": "Ens"
+      },
+      {
+        "of": "EnsMono",
+        "as": "EnsMono"
+      }
+    ]
+  },
+  "tickers": [
+    "ENS"
+  ]
+}
