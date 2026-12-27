@@ -201,6 +201,7 @@ export const TICKER_TO_COIN = {
   AR: 'Ar',
   ARB: 'Arb',
   ARKM: 'Arkm',
+  ASTER: 'Aster',
   ASTR: 'Astr',
   ATOM: 'Atom',
   AVAX: 'Avax',
@@ -332,6 +333,7 @@ export const TICKER_TO_COIN = {
   USDTB: 'Usdtb',
   VELO: 'Velo',
   VET: 'Vet',
+  VIRTUAL: 'Virtual',
   VLR: 'Vlr',
   W: 'Wormhole',
   WAL: 'Wal',
@@ -627,51 +629,125 @@ export type OracleSlug = keyof typeof ORACLE_SLUG_TO_NAME;
  * ```
  */
 export const COIN_ADDRESS_TO_NAME = {
+  Abstract: {
+    '0x2ea38d6cdb6774992d4a62fe622f4405663729dd': 'Link',
+  },
   Aptos: {
     '0xbae207659db88bea0cbead6da0ed00aac12edcdda169e591cd41c94180b46f3b':
       'Usdc',
   },
   Arbitrum: {
     '0xaf88d065e77c8cc2239327c5edb3a432268e5831': 'Usdc',
+    '0xf97f4df75117a78c1a5a0dbb814af92458539fb4': 'Link',
+  },
+  Astar: {
+    '0x31efb841d5e0b4082f7e1267dab8de1b853f2a9d': 'Link',
   },
   Avalanche: {
+    '0x5947bb275c521040051d82396192181b413227a3': 'Link',
+    '0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7': 'Usdt',
     '0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e': 'Usdc',
   },
   Base: {
     '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913': 'Usdc',
+    '0x88fb150bdc53a65fe94dea0c9ba0a6daf8c6e196': 'Link',
+  },
+  Berachain: {
+    '0x71052bae71c25c78e37fd12e5ff1101a71d9018f': 'Link',
+  },
+  Blast: {
+    '0x93202ec683288a9ea75bb829c6bacfb2bfea9013': 'Link',
+  },
+  BnbSmartChain: {
+    '0x404460c6a5ede2d891e8297795264fde62adbb75': 'Link',
   },
   Celo: {
+    '0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e': 'Usdt',
     '0xceba9300f2b948710d2653dd7b07f33a8b32118c': 'Usdc',
+    '0xd07294e6e917e07dfdcee882dd1e2565085c2ae0': 'Link',
+  },
+  Cronos: {
+    '0x8c80a01f461f297df7f9da3a4f740d7297c8ac85': 'Link',
   },
   Ethereum: {
+    '0x514910771af9ca656af840dff83e8264ecf986ca': 'Link',
+    '0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0': 'Wsteth',
     '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': 'Usdc',
+    '0xae7ab96520de3a18e5e111b5eaab095312d7fe84': 'Steth',
+    '0xdac17f958d2ee523a2206206994597c13d831ec7': 'Usdt',
+  },
+  GnosisChain: {
+    '0xe2e73a1c69ecf83f464efce6a5be353a37ca09b2': 'Link',
   },
   Hyperliquid: {
+    '0x1ac2ee68b8d038c982c1e1f73f596927dd70de59': 'Link',
     '0xb88339cb7199b77e23db6e890353e22632ba630f': 'Usdc',
   },
   Ink: {
     '0x2d270e6886d130d724215a266106e6832161eaed': 'Usdc',
+    '0x71052bae71c25c78e37fd12e5ff1101a71d9018f': 'Link',
+  },
+  Kaia: {
+    '0x7311ded199cc28d80e58e81e8589aa160199fcd2': 'Link',
+    '0xd077a400968890eacc75cdc901f0356c943e4fdb': 'Usdt',
+  },
+  Kava: {
+    '0x919c1c267bc06a7039e03fcc2ef738525769109c': 'Usdt',
   },
   Linea: {
     '0x176211869ca2b568f2a7d4ee941e073a821ee1ff': 'Usdc',
+    '0xa18152629128738a5c081eb226335fed4b9c95e9': 'Link',
+  },
+  Mantle: {
+    '0xfe36cf0b43aae49fbc5cfc5c0af22a623114e043': 'Link',
+  },
+  Metis: {
+    '0xd2fe54d1e5f568eb710ba9d898bf4bd02c7c0353': 'Link',
+  },
+  Mode: {
+    '0x183e3691eff3524b2315d3703d94f922cbe51f54': 'Link',
   },
   Monad: {
     '0x754704bc059f8c67012fed69bc8a327a5aafb603': 'Usdc',
+    '0x76f257b1dda5cc71bee4ef637fbdde4c801310a9': 'Link',
+  },
+  OpBnb: {
+    '0x99f0d88b81b758ab07e22c7aba00e0121a882dea': 'Link',
   },
   Optimism: {
     '0x0b2c639c533813f4aa9d7837caf62653d097ff85': 'Usdc',
+    '0x350a791bfc2c21f9ed5d10980dad2e2638ffa7f6': 'Link',
+  },
+  Plasma: {
+    '0x76a443768a5e3b8d1aed0105fc250877841deb40': 'Link',
   },
   Polygon: {
     '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359': 'Usdc',
+    '0xb0897686c545045afc77cf20ec7a532e3120e0f1': 'Link',
+  },
+  Ronin: {
+    '0x3902228d6a3d2dc44731fd9d45fee6a61c722d0b': 'Link',
+  },
+  Rootstock: {
+    '0x938d84942f5d924070a6bb82f8e56a5e2b3098a4': 'Link',
+  },
+  Scroll: {
+    '0x548c6944cba02b9d1c0570102c89de64d258d3ac': 'Link',
   },
   Sei: {
+    '0x71052bae71c25c78e37fd12e5ff1101a71d9018f': 'Link',
     '0xe15fc38f6d8c56af07bbcbe3baf5708a2bf42392': 'Usdc',
   },
   Solana: {
     EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: 'Usdc',
+    Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB: 'Usdt',
+  },
+  Soneium: {
+    '0x32d8f819c8080ae44375f8d383ffd39fc642f3ec': 'Link',
   },
   Sonic: {
     '0x29219dd400f2bf60e5a23d13be72b486d4038894': 'Usdc',
+    '0x71052bae71c25c78e37fd12e5ff1101a71d9018f': 'Link',
   },
   Stellar: {
     'USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN': 'Usdc',
@@ -680,14 +756,26 @@ export const COIN_ADDRESS_TO_NAME = {
     '0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC':
       'Usdc',
   },
+  Taiko: {
+    '0x917a3964c37993e99a47c779beb5db1e9d13804d': 'Link',
+  },
+  Tron: {
+    TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t: 'Usdt',
+  },
   Unichain: {
     '0x078d782b760474a361dda0af3839290b0ef57ad6': 'Usdc',
+    '0xef66491eab4bbb582c57b14778afd8dfb70d8a1a': 'Link',
   },
   WorldChain: {
     '0x79a02482a880bce3f13e09da970dc34db4cd24d1': 'Usdc',
+    '0x915b648e994d5f31059b38223b9fbe98ae185473': 'Link',
   },
   Zksync: {
     '0x1d17cbcf0d6d143135ae902365d2e5e2a16538d4': 'Usdc',
+    '0x52869bae3e091e36b0915941577f2d47d8d8b534': 'Link',
+  },
+  Zora: {
+    '0x3662b6f73c5560229d1a98af6e59e6649d568374': 'Link',
   },
 } as const satisfies {
   readonly [C in keyof typeof chain]?: Readonly<

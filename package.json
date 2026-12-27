@@ -233,7 +233,7 @@
     {
       "name": "coin",
       "path": "dist/coin/index.mjs",
-      "limit": "105 KB"
+      "limit": "115 KB"
     },
     {
       "name": "defi",
@@ -303,7 +303,7 @@
     {
       "name": "meta",
       "path": "dist/meta/index.mjs",
-      "limit": "4 KB"
+      "limit": "6 KB"
     },
     {
       "name": "meta: one lookup map (tree-shaken, without the coin addresses)",
@@ -314,12 +314,12 @@
     {
       "name": "dynamic (worst case: bundler without code splitting)",
       "path": "dist/dynamic/index.mjs",
-      "limit": "160 KB"
+      "limit": "170 KB"
     },
     {
       "name": "manifest",
       "path": "dist/manifest/index.mjs",
-      "limit": "8 KB"
+      "limit": "9 KB"
     }
   ]
 }

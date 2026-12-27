@@ -1,10 +1,12 @@
 import { createIcon } from '../utils';
 
 // Source: https://lido.fi/static/LIDO_press_kit.zip (official press kit: Lido/Tokens/stETH/stETH.svg)
+// Source: https://docs.lido.fi/deployed-contracts/ (Lido's deployed contracts; checked 2026-12-27)
 // Circle: the official stETH token file unchanged (the faceted #00A3FF drop, in opacity tiers 1 / 0.6 / 0.2, on a white disc drawn as an 80x80 rect with rx 40); its clip-path is the same disc and clips nothing, so it is left out
 // Default: the same file without its white disc, i.e. the faceted drop that was Lido's logomark before the 2026 kite mark (see icons/defi/lido.json) and that the stETH token keeps
 // Mono: the drop paths of the token file in currentColor with their own opacity tiers, which carry the facets
 // CircleMono: the disc in currentColor with the drop knocked out (fill-rule=evenodd); each facet drawn at an opacity tier below 1 is filled back at the complement (0.6 -> 0.4, 0.2 -> 0.8), so the facets read as in the coloured token
+// Addresses: the Ethereum stETH contract. Lido's L2 deployments (bridged stETH and wstETH) are left out for now
 /** Steth coin icon (colored). */
 export const Steth = /* @__PURE__ */ createIcon(
   'Steth',

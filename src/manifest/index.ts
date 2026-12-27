@@ -96,6 +96,8 @@ export type IconManifestName =
   | 'ArweaveMono'
   | 'Astar'
   | 'AstarMono'
+  | 'Aster'
+  | 'AsterMono'
   | 'Astr'
   | 'AstrMono'
   | 'Atom'
@@ -912,6 +914,8 @@ export type IconManifestName =
   | 'VetMono'
   | 'Viem'
   | 'ViemMono'
+  | 'Virtual'
+  | 'VirtualMono'
   | 'Vlr'
   | 'VlrMono'
   | 'Wagmi'
@@ -1865,6 +1869,14 @@ const coin: readonly IconManifestEntry[] = [
   },
   { name: 'ArkmMono', category: 'coin' },
   {
+    name: 'Aster',
+    category: 'coin',
+    ticker: 'ASTER',
+    variants: ['', 'Mono'],
+    brandColor: '#ffedce',
+  },
+  { name: 'AsterMono', category: 'coin' },
+  {
     name: 'Astr',
     category: 'coin',
     ticker: 'ASTR',
@@ -2466,6 +2478,9 @@ const coin: readonly IconManifestEntry[] = [
     variants: ['', 'Mono'],
     brandColor: '#f5bd00',
   },
+];
+
+const coin2: readonly IconManifestEntry[] = [
   { name: 'MetMono', category: 'coin' },
   {
     name: 'Metis',
@@ -2474,9 +2489,6 @@ const coin: readonly IconManifestEntry[] = [
     variants: ['', 'Mono'],
     brandColor: '#00d2ff',
   },
-];
-
-const coin2: readonly IconManifestEntry[] = [
   { name: 'MetisMono', category: 'coin' },
   { name: 'Mkr', category: 'coin', deprecated: true },
   { name: 'MkrMono', category: 'coin', deprecated: true },
@@ -2940,6 +2952,14 @@ const coin2: readonly IconManifestEntry[] = [
     brandColor: '#7266ff',
   },
   { name: 'VetMono', category: 'coin' },
+  {
+    name: 'Virtual',
+    category: 'coin',
+    ticker: 'VIRTUAL',
+    variants: ['', 'Mono'],
+    brandColor: '#236d66',
+  },
+  { name: 'VirtualMono', category: 'coin' },
   {
     name: 'Vlr',
     category: 'coin',
