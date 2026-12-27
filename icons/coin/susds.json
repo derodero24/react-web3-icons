@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Susds",
+  "kind": "icon",
+  "source": [
+    "https://app.sky.money/tokens/susds.svg (official Sky app token icon; the same file family as icons/coin/usds.json's usds.svg)"
+  ],
+  "notes": [
+    "Colored: the official susds.svg unchanged (a #FFEF79 to #00C2A1 radial-gradient disc under the white S), with its gradient id renamed; placed on the 64 grid as a container. Like USDS, Sky publishes sUSDS only as this disc, so the disc is the base icon and there is no separate Circle variant",
+    "Mono: the disc in currentColor with the S of the same path knocked out (one evenodd path)"
+  ],
+  "variants": {
+    "": {
+      "file": "susds.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "susds.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "SUSDS"
+  ]
+}

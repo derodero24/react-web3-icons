@@ -788,6 +788,10 @@ export type IconManifestName =
   | 'StarknetSquareMono'
   | 'Stellar'
   | 'StellarMono'
+  | 'Steth'
+  | 'StethCircle'
+  | 'StethCircleMono'
+  | 'StethMono'
   | 'Stg'
   | 'StgMono'
   | 'Strk'
@@ -802,6 +806,8 @@ export type IconManifestName =
   | 'SubWalletMono'
   | 'Sui'
   | 'SuiMono'
+  | 'Susds'
+  | 'SusdsMono'
   | 'Sushi'
   | 'SushiMono'
   | 'SushiSwap'
@@ -908,6 +914,8 @@ export type IconManifestName =
   | 'WorldChainMono'
   | 'Wormhole'
   | 'WormholeMono'
+  | 'Wsteth'
+  | 'WstethMono'
   | 'X2Y2'
   | 'X2Y2Mono'
   | 'Xlm'
@@ -2643,6 +2651,16 @@ const coin2: readonly IconManifestEntry[] = [
   },
   { name: 'SpkMono', category: 'coin' },
   {
+    name: 'Steth',
+    category: 'coin',
+    ticker: 'STETH',
+    variants: ['', 'Mono', 'Circle', 'CircleMono'],
+    brandColor: '#00a3ff',
+  },
+  { name: 'StethCircle', category: 'coin' },
+  { name: 'StethCircleMono', category: 'coin' },
+  { name: 'StethMono', category: 'coin' },
+  {
     name: 'Stg',
     category: 'coin',
     ticker: 'STG',
@@ -2678,6 +2696,14 @@ const coin2: readonly IconManifestEntry[] = [
     brandColor: '#298dff',
   },
   { name: 'SuiMono', category: 'coin' },
+  {
+    name: 'Susds',
+    category: 'coin',
+    ticker: 'SUSDS',
+    variants: ['', 'Mono'],
+    brandColor: '#ffef79',
+  },
+  { name: 'SusdsMono', category: 'coin' },
   {
     name: 'Sushi',
     category: 'coin',
@@ -2844,6 +2870,14 @@ const coin2: readonly IconManifestEntry[] = [
     brandColor: '#000000',
   },
   { name: 'WormholeMono', category: 'coin' },
+  {
+    name: 'Wsteth',
+    category: 'coin',
+    ticker: 'WSTETH',
+    variants: ['', 'Mono'],
+    brandColor: '#00a3ff',
+  },
+  { name: 'WstethMono', category: 'coin' },
   {
     name: 'Xlm',
     category: 'coin',
