@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Xaut",
+  "kind": "icon",
+  "source": [
+    "https://tether.to/files/logos.zip (Tether's official logo kit: logoMarkGold.svg)"
+  ],
+  "notes": [
+    "Colored: logoMarkGold.svg from Tether's logo kit unchanged (the Tether diamond with the T knocked out, #D3B25B, one evenodd path), placed on the 64 grid; it matches the XAUt token image on CoinGecko (checked 2026-12-27)",
+    "Mono: the same path in currentColor"
+  ],
+  "variants": {
+    "": {
+      "file": "xaut.svg",
+      "fill": "#D3B25B"
+    },
+    "Mono": {
+      "file": "xaut.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "XAUT"
+  ]
+}

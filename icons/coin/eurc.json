@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Eurc",
+  "kind": "icon",
+  "source": [
+    "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/Pressroom/brandkit/logo-downloads/eurc.zip (Circle's official EURC brand kit, file Token Logo/EURC Token.svg)"
+  ],
+  "notes": [
+    "Colored: the official EURC Token.svg (#0B53BF disc, white euro sign and side arcs), placed on the 64 grid as a container. Its clip-path is a full-viewBox rect that clips nothing, and the 0.03-wide #0B53BF strokes on the white glyphs are invisible, so both are left out",
+    "Mono: the disc in currentColor with the euro sign and the two arcs of the same paths knocked out (evenodd), like UsdcMono"
+  ],
+  "variants": {
+    "": {
+      "file": "eurc.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "eurc.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "EURC"
+  ]
+}
