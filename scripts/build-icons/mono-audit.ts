@@ -191,6 +191,11 @@ export const MONO_AUDIT_ALLOWLIST: Readonly<Record<PairId, MonoAllowance>> = {
     reason:
       'The gap that keeps the head apart from the disc joins the muzzle knockout along the jaw, so the footprint flood fill enters it.',
   },
+  'coin/Usdtb': {
+    kind: 'false-positive',
+    reason:
+      'Container polarity: the pale grey disc becomes ink with the black arcs and $ knocked out, as in UsdeMono, so the threshold reference is inverted.',
+  },
   'coin/Xmr': {
     kind: 'false-positive',
     reason:
