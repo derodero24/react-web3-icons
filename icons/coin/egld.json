@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Egld",
+  "kind": "icon",
+  "source": [
+    "https://files.multiversx.com/MultiversX-Media-Kit.zip (official MultiversX media kit, linked from multiversx.com: EGLD Token/egld-token-logo.svg)"
+  ],
+  "notes": [
+    "Colored: the official egld-token-logo.svg (the #23F7DD MultiversX X on a black disc drawn as a 300x300 rect with rx 150), placed on the 64 grid as a container. The EGLD token is published only as this disc; the stand-alone X is the MultiversX brand mark, so the disc is the base icon and there is no separate Circle variant",
+    "Mono: the disc in currentColor with the X knocked out (evenodd)"
+  ],
+  "variants": {
+    "": {
+      "file": "egld.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "egld.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "EGLD"
+  ]
+}

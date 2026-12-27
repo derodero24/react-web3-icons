@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 64 64">
+  <g transform="scale(.62745)">
+    <defs>
+      <linearGradient id="rune-a" x1="100%" x2="-7.96%" y1="50%" y2="50%">
+        <stop stop-color="#33FF99"/>
+        <stop offset="1" stop-color="#00CCFF"/>
+      </linearGradient>
+      <linearGradient id="rune-b" x1="215.55%" x2="-104.27%" y1="50%" y2="60.88%">
+        <stop stop-color="#33FF99"/>
+        <stop offset="1" stop-color="#00CCFF"/>
+      </linearGradient>
+    </defs>
+    <circle cx="51" cy="51" r="50" fill="#1C2731" stroke="url(#rune-a)" stroke-width="2"/>
+    <path fill="url(#rune-b)" fill-rule="evenodd" d="M46.92 77H40V22h6.92l17.72 10v7.57L58.32 50.4 68.4 77h-7.37l-10-26.97 7.74-13.47-11.85-6.7Z"/>
+  </g>
+</svg>

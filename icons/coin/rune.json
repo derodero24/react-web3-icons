@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Rune",
+  "kind": "icon",
+  "source": [
+    "https://github.com/thorchain/Resources/blob/HEAD/Assets/Rune/RUNE-ICON.svg (THORChain's official resources: the RUNE token icon)"
+  ],
+  "notes": [
+    "Colored: the official RUNE-ICON.svg (RUNE-TOKEN-ICON: the ᚱ rune in a #33FF99 to #00CCFF gradient on a #1C2731 disc with a 2-wide stroke in the same gradient), shapes unchanged and moved out of the file's Sketch artboard transforms, with the gradient ids renamed; the outer glow filter and the zero-offset shadow under the rune are decoration and are left out. Placed on the 64 grid as a container",
+    "Mono: the disc, out to its stroke, in currentColor with the rune knocked out (evenodd)"
+  ],
+  "variants": {
+    "": {
+      "file": "rune.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "rune.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "RUNE"
+  ]
+}

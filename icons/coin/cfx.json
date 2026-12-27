@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Cfx",
+  "kind": "icon",
+  "source": [
+    "https://github.com/Conflux-Chain/design-resource-lab/blob/HEAD/1.%20CFX%20TOKEN%20SYMBOL/TokenSymbol.svg (Conflux's official design resources: CFX token symbol)"
+  ],
+  "notes": [
+    "Colored: the official TokenSymbol.svg (the white Conflux mark on a #2E3EC1 to #0FDC77 linear-gradient disc), paths unchanged; the file paints a full-viewBox gradient rect through an ellipse clip-path (rx 109.74, ry 110.38), drawn here as that ellipse with the same gradient, and its gradient id is renamed. Placed on the 64 grid as a container. Conflux publishes the token only as this disc, so the disc is the base icon",
+    "Mono: the ellipse in currentColor with the mark knocked out (evenodd)"
+  ],
+  "variants": {
+    "": {
+      "file": "cfx.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "cfx.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "CFX"
+  ]
+}
