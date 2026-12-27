@@ -7,6 +7,7 @@ import {
   resolveChain,
   resolveChainId,
   resolveChainSlug,
+  resolveCoin,
   resolveDefiSlug,
   resolveDexSlug,
   resolveExchangeSlug,
@@ -118,6 +119,78 @@ describe('resolveChain', () => {
     expect(resolveChainId('0x2105')).toBeUndefined();
     expect(resolveChainId(null)).toBeUndefined();
     expect(resolveChainId({})).toBeUndefined();
+  });
+});
+
+describe('resolveCoin', () => {
+  const UsdcBase = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+
+  /** Resolves a deferred target to its export name; others as they are. */
+  async function settle(props: Parameters<typeof resolveCoin>[0]) {
+    const target = resolveCoin(props);
+    return typeof target === 'object' ? await target.load() : target;
+  }
+
+  it('resolves by ticker without an address', () => {
+    expect(resolveCoin({ symbol: 'eth' })).toBe('Eth');
+    expect(resolveCoin({ symbol: 'nope' })).toBeUndefined();
+  });
+
+  it('defers an address on a chain with a table, keyed by its input', () => {
+    const target = resolveCoin({ chainId: 8453, address: UsdcBase });
+    expect(target).toEqual({
+      key: 'Base 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 ',
+      load: expect.any(Function),
+    });
+  });
+
+  it('resolves an address by chain ID or chain slug, ignoring hex case', async () => {
+    await expect(settle({ chainId: 8453, address: UsdcBase })).resolves.toBe(
+      'Usdc',
+    );
+    await expect(
+      settle({
+        chain: 'base',
+        address: UsdcBase.toUpperCase().replace('0X', '0x'),
+      }),
+    ).resolves.toBe('Usdc');
+    await expect(
+      settle({
+        chain: 'solana',
+        address: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+      }),
+    ).resolves.toBe('Usdc');
+  });
+
+  it('matches non-hex addresses exactly', async () => {
+    await expect(
+      settle({
+        chain: 'solana',
+        address: 'epjfwdd5aufqssqem2qn1xzybapc8g4wegkzwytdt1v',
+      }),
+    ).resolves.toBeUndefined();
+  });
+
+  it('falls back to the ticker for an unknown address', async () => {
+    await expect(
+      settle({ chainId: 8453, address: '0x0', symbol: 'ETH' }),
+    ).resolves.toBe('Eth');
+    await expect(
+      settle({ chainId: 8453, address: '0x0' }),
+    ).resolves.toBeUndefined();
+  });
+
+  it('resolves by ticker at once without a known chain or a string address', () => {
+    expect(
+      resolveCoin({ chainId: 999_999, address: UsdcBase, symbol: 'ETH' }),
+    ).toBe('Eth');
+    expect(
+      resolveCoin({ chain: 'bitcoin', address: UsdcBase, symbol: 'ETH' }),
+    ).toBe('Eth');
+    expect(
+      resolveCoin({ chainId: 8453, address: undefined, symbol: 'ETH' }),
+    ).toBe('Eth');
+    expect(resolveCoin({ chainId: 8453, address: 42 })).toBeUndefined();
   });
 });
 

@@ -47,10 +47,11 @@ supported runtime lacks. A rule in `renovate.json` keeps it there; raise both to
 | `pnpm run size` | Check the bundle-size budgets (needs a fresh `pnpm run build`) |
 | `pnpm run analyze` | Show what makes up each size-limit entry (writes `esbuild-why-*.html` to the repo root and opens them; needs a fresh build) |
 | `pnpm run new-icon` | Scaffold a new icon unit from an SVG |
-| `pnpm run generate-icons` | Regenerate `src/` (icons, dynamic import maps, meta, deprecated set, `IconName` union, manifest) and `icons/schema.json` from `icons/` (`--check`: verify only) |
+| `pnpm run generate-icons` | Regenerate `src/` (icons, dynamic import maps and address tables, meta, deprecated set, `IconName` union, manifest) and `icons/schema.json` from `icons/` (`--check`: verify only) |
 | `pnpm run showcase` | Re-render `image/icons.png`, the README's icon overview, from `icons/` |
 | `pnpm run optimize:svg` | Optimize an SVG with SVGO |
 | `pnpm run check:svgo` | List icon SVGs SVGO would still change (fails if any) |
+| `pnpm run check:addresses` | Cross-check the coin contract addresses against CoinGecko (needs the network; fails on any mismatch) |
 | `pnpm changeset` | Add a changeset for a change to the published package |
 | `pnpm run version-packages` | Run by the release workflow for the version PR: `changeset version`, then set every exact `react-web3-icons@X.Y.Z` in README.md, and the major in its unpinned-URL example, to the new version (see [docs/releasing.md](docs/releasing.md)) |
 
@@ -206,7 +207,7 @@ A unit declares two different kinds of names:
   | Category | Field | Map |
   | --- | --- | --- |
   | `chain` | `chainIds` (EVM chain IDs), `slugs` | `CHAIN_ID_TO_NAME`, `CHAIN_SLUG_TO_NAME` |
-  | `coin` | `tickers` (uppercase) | `TICKER_TO_COIN` |
+  | `coin` | `tickers` (uppercase); `addresses` (see below) | `TICKER_TO_COIN`; `COIN_ADDRESS_TO_NAME` |
   | `wallet`, `exchange`, `defi`, `dex`, `bridge`, `oracle` | `slugs` (lowercase kebab-case) | `<CATEGORY>_SLUG_TO_NAME` |
 
   Keys are never inferred from the file name or `name` (`coin/mon.json` is
@@ -230,6 +231,33 @@ A unit declares two different kinds of names:
   add it to `slugs` / `tickers`). Like the keys, the aliases of a rebrand
   move to the new unit (`ftm` is an alias of `Sonic`, not of the deprecated
   `Fantom`). In the other categories aliases are search terms only.
+- **`addresses`** (coin units with `tickers` only) are the token's contract
+  addresses, keyed by the chain they are deployed on, for
+  `<CoinIcon address chainId|chain>` and `COIN_ADDRESS_TO_NAME` (#987):
+
+  ```json
+  "addresses": {
+    "Base": ["0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"],
+    "Solana": ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"]
+  }
+  ```
+
+  - **Chain keys** are chain lookup targets, the names `CHAIN_ID_TO_NAME`
+    and `CHAIN_SLUG_TO_NAME` resolve to (`Ethereum`, `Base`, `Solana`).
+  - **Sources:** list only the issuer's own contracts, from its own docs,
+    and add that page to `source`. Bridged copies (USDC.e and the like) stay
+    out unless the issuer lists them as its own.
+  - **Checks:** on an EVM chain (one with a chain ID) the generator requires
+    `0x` and 40 hex digits, and verifies the EIP-55 checksum of a mixed-case
+    address, so copy addresses as published (or in lowercase). An address
+    may name one coin per chain.
+  - **Cross-check:** `pnpm run check:addresses` compares every address with
+    CoinGecko's platform data and reports mismatches. It needs the network,
+    so it is not part of CI; run it after adding addresses and before a
+    release.
+  - **Matching:** hex addresses are matched case-insensitively; others
+    (Solana and Tron base58, Sui coin types, Stellar assets) exactly, as
+    written. See `normalizeAddress` in `src/dynamic/normalize.ts`.
 
 ```json
 {

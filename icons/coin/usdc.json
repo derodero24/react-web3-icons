@@ -2,12 +2,14 @@
   "$schema": "../schema.json",
   "name": "Usdc",
   "source": [
-    "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/Pressroom/brandkit/logo-downloads/usdc.zip (Circle's official USDC brand kit, file Token Logo/USDC Token.svg)"
+    "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/Pressroom/brandkit/logo-downloads/usdc.zip (Circle's official USDC brand kit, file Token Logo/USDC Token.svg)",
+    "https://developers.circle.com/stablecoins/usdc-contract-addresses (Circle's list of native USDC contracts, mainnet; checked 2026-12-27)"
   ],
   "notes": [
     "Colored: the official USDC Token.svg unchanged (#0B53BF disc, white $ and side arcs), placed on the 64 grid as a container",
     "Mono: the disc in currentColor with the $ and the two arcs of the same paths knocked out (evenodd)",
-    "UsdcCircle / UsdcCircleMono: aliases of Usdc / UsdcMono. The official USDC token mark is already round (the brand kit has no other disc composition), so the Circle variants render it instead of the legacy cryptologos-derived disc they used to (#815)"
+    "UsdcCircle / UsdcCircleMono: aliases of Usdc / UsdcMono. The official USDC token mark is already round (the brand kit has no other disc composition), so the Circle variants render it instead of the legacy cryptologos-derived disc they used to (#815)",
+    "Addresses: Circle's native USDC contracts only (bridged USDC.e is left out, #987). Circle's page writes the World Chain address with a wrong EIP-55 checksum (the same address in other letter case); it is stored with the correct one"
   ],
   "kind": "icon",
   "variants": {
@@ -22,6 +24,68 @@
   "tickers": [
     "USDC"
   ],
+  "addresses": {
+    "Aptos": [
+      "0xbae207659db88bea0cbead6da0ed00aac12edcdda169e591cd41c94180b46f3b"
+    ],
+    "Arbitrum": [
+      "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
+    ],
+    "Avalanche": [
+      "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E"
+    ],
+    "Base": [
+      "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    ],
+    "Celo": [
+      "0xcebA9300f2b948710d2653dD7B07f33A8B32118C"
+    ],
+    "Ethereum": [
+      "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+    ],
+    "Hyperliquid": [
+      "0xb88339CB7199b77E23DB6E890353E22632Ba630f"
+    ],
+    "Ink": [
+      "0x2D270e6886d130D724215A266106e6832161EAEd"
+    ],
+    "Linea": [
+      "0x176211869cA2b568f2A7D4EE941E073a821EE1ff"
+    ],
+    "Monad": [
+      "0x754704Bc059F8C67012fEd69BC8A327a5aafb603"
+    ],
+    "Optimism": [
+      "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85"
+    ],
+    "Polygon": [
+      "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359"
+    ],
+    "Sei": [
+      "0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392"
+    ],
+    "Solana": [
+      "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    ],
+    "Sonic": [
+      "0x29219dd400f2Bf60E5a23d13Be72B486D4038894"
+    ],
+    "Stellar": [
+      "USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+    ],
+    "Sui": [
+      "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC"
+    ],
+    "Unichain": [
+      "0x078D782b760474a361dDA0AF3839290b0EF57AD6"
+    ],
+    "WorldChain": [
+      "0x79A02482A880bCE3F13e09Da970dC34db4CD24d1"
+    ],
+    "Zksync": [
+      "0x1d17CBcF0D6D143135aE902365D2E5e2A16538D4"
+    ]
+  },
   "localAliases": [
     {
       "name": "UsdcCircle",

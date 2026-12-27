@@ -167,13 +167,13 @@ const COMPARISON_ROWS: {
   },
   {
     feature: 'Token lookup by contract address',
-    ours: <CrossIcon />,
+    ours: <CheckIcon />,
     competitors: {
       web3icons: <CheckIcon />,
       'cryptocurrency-icons': <CrossIcon />,
       ledger: <CrossIcon />,
     },
-    note: 'react-web3-icons looks coins up by ticker',
+    note: 'react-web3-icons: <CoinIcon chainId address /> and COIN_ADDRESS_TO_NAME, from issuer-published contracts',
   },
   {
     feature: 'Recorded source for every logo',
@@ -281,7 +281,7 @@ const COMPARISON_ROWS: {
       </span>
     ),
     competitors: {
-      web3icons: <span className="text-sm text-fg/70">2,500+</span>,
+      web3icons: <span className="text-sm text-fg/70">~2,200</span>,
       'cryptocurrency-icons': <span className="text-sm text-fg/70">~500</span>,
       ledger: <span className="text-sm text-fg/70">CDN-based</span>,
     },
@@ -332,10 +332,10 @@ export default function ComparePage() {
                     <strong className="font-medium text-fg/80">
                       @web3icons/react
                     </strong>{' '}
-                    offers a much larger catalogue (2,500+ icons, most of them
-                    tokens), token lookup by contract address, a raw SVG package
-                    for non-React consumers, and a Figma plugin. It is the most
-                    downloaded library of the four.
+                    offers a much larger catalogue (about 2,200 icons, 1,850 of
+                    them tokens), contract addresses for far more tokens, a raw
+                    SVG package for non-React consumers, and a Figma plugin. It
+                    is the most downloaded library of the four.
                   </span>
                 </li>
                 <li className="flex gap-2">
