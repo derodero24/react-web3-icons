@@ -96,6 +96,8 @@ export type IconManifestName =
   | 'ArweaveMono'
   | 'Astar'
   | 'AstarMono'
+  | 'Aster'
+  | 'AsterMono'
   | 'Astr'
   | 'AstrMono'
   | 'Atom'
@@ -892,6 +894,8 @@ export type IconManifestName =
   | 'VetMono'
   | 'Viem'
   | 'ViemMono'
+  | 'Virtual'
+  | 'VirtualMono'
   | 'Vlr'
   | 'VlrMono'
   | 'Wagmi'
@@ -1843,6 +1847,14 @@ const coin: readonly IconManifestEntry[] = [
   },
   { name: 'ArkmMono', category: 'coin' },
   {
+    name: 'Aster',
+    category: 'coin',
+    ticker: 'ASTER',
+    variants: ['', 'Mono'],
+    brandColor: '#ffedce',
+  },
+  { name: 'AsterMono', category: 'coin' },
+  {
     name: 'Astr',
     category: 'coin',
     ticker: 'ASTR',
@@ -2432,11 +2444,11 @@ const coin: readonly IconManifestEntry[] = [
     variants: ['', 'Mono', 'Circle', 'CircleMono'],
     brandColor: '#6e54ff',
   },
-  { name: 'MonadCircle', category: 'coin' },
-  { name: 'MonadCircleMono', category: 'coin' },
 ];
 
 const coin2: readonly IconManifestEntry[] = [
+  { name: 'MonadCircle', category: 'coin' },
+  { name: 'MonadCircleMono', category: 'coin' },
   { name: 'MonadMono', category: 'coin' },
   {
     name: 'Morpho',
@@ -2838,6 +2850,14 @@ const coin2: readonly IconManifestEntry[] = [
     brandColor: '#7266ff',
   },
   { name: 'VetMono', category: 'coin' },
+  {
+    name: 'Virtual',
+    category: 'coin',
+    ticker: 'VIRTUAL',
+    variants: ['', 'Mono'],
+    brandColor: '#236d66',
+  },
+  { name: 'VirtualMono', category: 'coin' },
   {
     name: 'Vlr',
     category: 'coin',

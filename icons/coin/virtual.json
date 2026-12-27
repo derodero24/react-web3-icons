@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Virtual",
+  "kind": "icon",
+  "source": [
+    "https://www.virtuals.io/v2/logo.svg (the header logo of virtuals.io)"
+  ],
+  "notes": [
+    "Colored: the official logo.svg of virtuals.io (the #236D66 to #44BCC3 linear-gradient V with its dot), paths unchanged; its two identical gradients are merged into one and renamed. Placed on the 64 grid. It matches the token image on CoinGecko (checked 2026-12-27)",
+    "Mono: the same paths in currentColor"
+  ],
+  "variants": {
+    "": {
+      "file": "virtual.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "virtual.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "VIRTUAL"
+  ]
+}
