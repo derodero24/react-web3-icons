@@ -975,12 +975,7 @@ export interface IconManifestEntry {
   readonly brandColor?: string;
 }
 
-/**
- * Flat catalog of every exported icon component with its category and
- * runtime identifiers. Useful for building icon pickers, search indexes,
- * and documentation without importing the component bundles.
- */
-export const ICON_MANIFEST: readonly IconManifestEntry[] = [
+const bridge: readonly IconManifestEntry[] = [
   {
     name: 'Across',
     category: 'bridge',
@@ -1064,6 +1059,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#000000',
   },
   { name: 'WormholeMono', category: 'bridge' },
+];
+
+const chain: readonly IconManifestEntry[] = [
   {
     name: 'Abstract',
     category: 'chain',
@@ -1651,6 +1649,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#0098ea',
   },
   { name: 'TonMono', category: 'chain' },
+];
+
+const chain2: readonly IconManifestEntry[] = [
   {
     name: 'Tron',
     category: 'chain',
@@ -1706,6 +1707,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#f2cefe',
   },
   { name: 'ZoraMono', category: 'chain' },
+];
+
+const coin: readonly IconManifestEntry[] = [
   {
     name: 'Aave',
     category: 'coin',
@@ -2380,6 +2384,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     variants: ['', 'Mono'],
     brandColor: '#ff9100',
   },
+];
+
+const coin2: readonly IconManifestEntry[] = [
   { name: 'RbtcMono', category: 'coin' },
   {
     name: 'Render',
@@ -2701,6 +2708,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#000000',
   },
   { name: 'ZroMono', category: 'coin' },
+];
+
+const defi: readonly IconManifestEntry[] = [
   {
     name: 'Aave',
     category: 'defi',
@@ -2921,6 +2931,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#0657f9',
   },
   { name: 'YearnMono', category: 'defi' },
+];
+
+const devtool: readonly IconManifestEntry[] = [
   {
     name: 'Aragon',
     category: 'devtool',
@@ -3060,6 +3073,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#f16822',
   },
   { name: 'Web3JsMono', category: 'devtool', deprecated: true },
+];
+
+const dex: readonly IconManifestEntry[] = [
   {
     name: 'Aerodrome',
     category: 'dex',
@@ -3229,6 +3245,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#ff9e00',
   },
   { name: 'VeloraMono', category: 'dex' },
+];
+
+const domain: readonly IconManifestEntry[] = [
   {
     name: 'Ens',
     category: 'domain',
@@ -3245,6 +3264,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#00c9ff',
   },
   { name: 'UnstoppableDomainsMono', category: 'domain' },
+];
+
+const exchange: readonly IconManifestEntry[] = [
   {
     name: 'Binance',
     category: 'exchange',
@@ -3402,6 +3424,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#093687',
   },
   { name: 'UpbitMono', category: 'exchange' },
+];
+
+const explorer: readonly IconManifestEntry[] = [
   {
     name: 'Arbiscan',
     category: 'explorer',
@@ -3480,6 +3505,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#c74ae3',
   },
   { name: 'SolscanMono', category: 'explorer' },
+];
+
+const marketplace: readonly IconManifestEntry[] = [
   {
     name: 'LooksRare',
     category: 'marketplace',
@@ -3524,6 +3552,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#00e0ff',
   },
   { name: 'X2Y2Mono', category: 'marketplace', deprecated: true },
+];
+
+const node: readonly IconManifestEntry[] = [
   {
     name: 'Alchemy',
     category: 'node',
@@ -3573,6 +3604,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#6cff75',
   },
   { name: 'QuickNodeMono', category: 'node' },
+];
+
+const oracle: readonly IconManifestEntry[] = [
   {
     name: 'Api3',
     category: 'oracle',
@@ -3605,6 +3639,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#ae0822',
   },
   { name: 'RedStoneMono', category: 'oracle' },
+];
+
+const portfolio: readonly IconManifestEntry[] = [
   {
     name: 'CoinLedger',
     category: 'portfolio',
@@ -3637,6 +3674,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#784ffe',
   },
   { name: 'ZapperMono', category: 'portfolio' },
+];
+
+const storage: readonly IconManifestEntry[] = [
   {
     name: 'Arweave',
     category: 'storage',
@@ -3674,6 +3714,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#000000',
   },
   { name: 'WalrusMono', category: 'storage' },
+];
+
+const tracker: readonly IconManifestEntry[] = [
   {
     name: 'Arkham',
     category: 'tracker',
@@ -3738,6 +3781,9 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
     brandColor: '#00ffa7',
   },
   { name: 'NansenMono', category: 'tracker' },
+];
+
+const wallet: readonly IconManifestEntry[] = [
   { name: 'Argent', category: 'wallet', deprecated: true },
   { name: 'ArgentMono', category: 'wallet', deprecated: true },
   {
@@ -4055,4 +4101,30 @@ export const ICON_MANIFEST: readonly IconManifestEntry[] = [
   { name: 'ZerionMono', category: 'wallet' },
   { name: 'ZerionSquare', category: 'wallet' },
   { name: 'ZerionSquareMono', category: 'wallet' },
+];
+
+/**
+ * Flat catalog of every exported icon component with its category and
+ * runtime identifiers. Useful for building icon pickers, search indexes,
+ * and documentation without importing the component bundles.
+ */
+export const ICON_MANIFEST: readonly IconManifestEntry[] = [
+  ...bridge,
+  ...chain,
+  ...chain2,
+  ...coin,
+  ...coin2,
+  ...defi,
+  ...devtool,
+  ...dex,
+  ...domain,
+  ...exchange,
+  ...explorer,
+  ...marketplace,
+  ...node,
+  ...oracle,
+  ...portfolio,
+  ...storage,
+  ...tracker,
+  ...wallet,
 ];

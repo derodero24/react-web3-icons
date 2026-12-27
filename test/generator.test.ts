@@ -36,6 +36,9 @@ import {
   buildManifest,
   extractBrandColor,
   isNeutralColor,
+  MANIFEST_PART_SIZE,
+  type ManifestEntry,
+  manifestParts,
 } from '../scripts/build-icons/manifest.ts';
 import {
   collectLookups,
@@ -1320,6 +1323,27 @@ describe('manifest brandColor', () => {
       ['#110f23', '#1b1230', '#8c8c8c', '#f1eaea'].filter(isNeutralColor),
     ).toEqual(['#110f23', '#1b1230', '#8c8c8c', '#f1eaea']);
     expect(['#7142cf', '#ffeeda', '#0052ff'].some(isNeutralColor)).toBe(false);
+  });
+});
+
+describe('manifest parts', () => {
+  const entry = (category: ManifestEntry['category'], i: number) =>
+    ({ name: `Icon${i}`, category }) satisfies ManifestEntry;
+
+  it('writes one array per category, splitting large categories in order', () => {
+    const coins = Array.from({ length: MANIFEST_PART_SIZE + 1 }, (_, i) =>
+      entry('coin', i),
+    );
+    const parts = manifestParts([entry('chain', 0), ...coins]);
+    expect(parts.map(p => [p.name, p.entries.length])).toEqual([
+      ['chain', 1],
+      ['coin', MANIFEST_PART_SIZE],
+      ['coin2', 1],
+    ]);
+    expect(parts.flatMap(p => p.entries)).toEqual([
+      entry('chain', 0),
+      ...coins,
+    ]);
   });
 });
 
