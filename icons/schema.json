@@ -30,6 +30,22 @@
             "description": "a single line of text"
           }
         },
+        "addresses": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*$",
+            "description": "a PascalCase identifier"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z][0-9A-Za-z:._-]*$",
+              "description": "a contract address or token identifier"
+            }
+          }
+        },
         "slugs": {
           "type": "array",
           "items": {
@@ -313,6 +329,22 @@
             "description": "a single line of text"
           }
         },
+        "addresses": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*$",
+            "description": "a PascalCase identifier"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z][0-9A-Za-z:._-]*$",
+              "description": "a contract address or token identifier"
+            }
+          }
+        },
         "slugs": {
           "type": "array",
           "items": {
@@ -413,6 +445,22 @@
             "type": "string",
             "pattern": "^[^\\r\\n\\u2028\\u2029]*$",
             "description": "a single line of text"
+          }
+        },
+        "addresses": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*$",
+            "description": "a PascalCase identifier"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z][0-9A-Za-z:._-]*$",
+              "description": "a contract address or token identifier"
+            }
           }
         },
         "slugs": {

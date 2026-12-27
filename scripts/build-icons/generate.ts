@@ -4,7 +4,10 @@
  *   src/<category>/<Name>.tsx       one module per unit
  *   src/<category>/index.ts         the category barrel
  *   src/dynamic/imports/<cat>.ts    per-icon lazy import maps and variants
- *   src/meta/index.ts               lookup maps (slugs, chain IDs, tickers)
+ *   src/meta/index.ts               lookup maps (slugs, chain IDs, tickers,
+ *                                   coin addresses)
+ *   src/dynamic/imports/coin-addresses.ts, addresses/<Chain>.ts
+ *                                   per-chain coin address tables
  *   src/deprecated.ts               DEPRECATED_ICON_NAMES
  *   src/icon-names.ts               the IconName union
  *   src/manifest/index.ts           ICON_MANIFEST
@@ -12,6 +15,11 @@
  */
 
 import { join } from 'node:path';
+import {
+  collectCoinAddresses,
+  emitChainAddresses,
+  emitCoinAddressImports,
+} from './addresses.ts';
 import { collectDynamic, emitDynamicImports } from './dynamic.ts';
 import type { Formatter } from './format.ts';
 import {
@@ -56,7 +64,19 @@ export function generateIconSources(root: string, format: Formatter): Outputs {
   }
   // Lookups first: their checks (unique keys, Mono counterparts) are what
   // the dynamic import maps rely on.
-  add('src/meta/index.ts', emitMeta(collectLookups(allUnits)));
+  const lookups = collectLookups(allUnits);
+  const addresses = collectCoinAddresses(allUnits, lookups);
+  add('src/meta/index.ts', emitMeta(lookups, addresses));
+  add(
+    'src/dynamic/imports/coin-addresses.ts',
+    emitCoinAddressImports(addresses),
+  );
+  for (const [chain, table] of addresses) {
+    add(
+      `src/dynamic/imports/addresses/${chain}.ts`,
+      emitChainAddresses(chain, table),
+    );
+  }
   for (const category of DYNAMIC_CATEGORIES) {
     add(
       `src/dynamic/imports/${category}.ts`,
@@ -76,6 +96,7 @@ export function generateIconSources(root: string, format: Formatter): Outputs {
     ownedDirs: [
       ...CATEGORIES.map(category => `src/${category}`),
       'src/dynamic/imports',
+      'src/dynamic/imports/addresses',
       'src/meta',
       'src/manifest',
     ],

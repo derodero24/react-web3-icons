@@ -1,9 +1,11 @@
 import { createIcon } from '../utils';
 
 // Source: https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/Pressroom/brandkit/logo-downloads/usdc.zip (Circle's official USDC brand kit, file Token Logo/USDC Token.svg)
+// Source: https://developers.circle.com/stablecoins/usdc-contract-addresses (Circle's list of native USDC contracts, mainnet; checked 2026-12-27)
 // Colored: the official USDC Token.svg unchanged (#0B53BF disc, white $ and side arcs), placed on the 64 grid as a container
 // Mono: the disc in currentColor with the $ and the two arcs of the same paths knocked out (evenodd)
 // UsdcCircle / UsdcCircleMono: aliases of Usdc / UsdcMono. The official USDC token mark is already round (the brand kit has no other disc composition), so the Circle variants render it instead of the legacy cryptologos-derived disc they used to (#815)
+// Addresses: Circle's native USDC contracts only (bridged USDC.e is left out, #987). Circle's page writes the World Chain address with a wrong EIP-55 checksum (the same address in other letter case); it is stored with the correct one
 /** Usdc coin icon (colored). */
 export const Usdc = /* @__PURE__ */ createIcon(
   'Usdc',

@@ -8,7 +8,13 @@
  * source is gone are removed.
  */
 
-import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { compareStrings } from './lib.ts';
@@ -61,7 +67,10 @@ export const nodeOutputFs: OutputFs = {
     }
   },
   read: path => readFileSync(path, 'utf-8'),
-  write: (path, content) => writeFileSync(path, content),
+  write: (path, content) => {
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, content);
+  },
   remove: path => rmSync(path),
 };
 

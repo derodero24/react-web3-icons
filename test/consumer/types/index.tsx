@@ -128,6 +128,22 @@ export const elements: ReactElement[] = [
   <ChainIcon key="dynamic-maybe-name" name={maybeLabel} />,
   <ChainIcon key="dynamic-maybe-id" chainId={maybeSize} />,
   <CoinIcon key="dynamic-maybe-symbol" symbol={maybeLabel} />,
+  <CoinIcon
+    key="dynamic-coin-address"
+    chainId={8453}
+    address="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+  />,
+  <CoinIcon
+    key="dynamic-coin-address-slug"
+    chain="solana"
+    address={maybeLabel}
+    symbol="USDC"
+    variant="mono"
+  />,
+  // @ts-expect-error an address needs its chain (chainId or chain)
+  <CoinIcon key="dynamic-coin-address-only" address="0x1" />,
+  // @ts-expect-error a chain without an address is not a coin lookup
+  <CoinIcon key="dynamic-coin-chain-only" symbol="ETH" chainId={1} />,
   <AvalancheCircle key="extra-toggle" withBackground={false} ref={ref} />,
   <Bybit key="extra-fill" {...bybitProps} />,
   // @ts-expect-error extra props are typed per component

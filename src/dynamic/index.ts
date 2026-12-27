@@ -43,11 +43,11 @@ import {
 import {
   resolveBridgeSlug,
   resolveChain,
+  resolveCoin,
   resolveDefiSlug,
   resolveDexSlug,
   resolveExchangeSlug,
   resolveOracleSlug,
-  resolveTicker,
   resolveWalletSlug,
 } from './resolve';
 
@@ -100,10 +100,51 @@ export type ChainIconProps = DynamicIconProps<ChainVariant> &
       }
   );
 
+/** Props of {@link CoinIcon} that look the coin up by ticker. */
 export interface CoinIconProps extends DynamicIconProps<CoinVariant> {
   /** Ticker symbol, case-insensitive (e.g. `'ETH'`, `'btc'`). */
   symbol: Ticker | (string & {}) | undefined;
+  address?: undefined;
+  chainId?: undefined;
+  chain?: undefined;
 }
+
+interface CoinAddressIdentifiers {
+  /**
+   * Contract address of the token on the chain. Hex addresses (EVM, Sui,
+   * Aptos) are case-insensitive; others, such as Solana's base58
+   * addresses, must match exactly. An address with no icon falls back to
+   * `symbol`.
+   */
+  address: string | undefined;
+  /** Ticker symbol, used when the address has no icon (e.g. `'USDC'`). */
+  symbol?: Ticker | (string & {}) | undefined;
+}
+
+/**
+ * Props of {@link CoinIcon} that look the coin up by contract address: the
+ * chain is required, as `chainId` (EVM), `chain` (a chain slug), or both,
+ * like {@link ChainIconProps}.
+ */
+export type CoinIconAddressProps = DynamicIconProps<CoinVariant> &
+  CoinAddressIdentifiers &
+  (
+    | {
+        /** EVM chain ID (e.g. `8453`). Takes precedence over `chain`. */
+        chainId: ChainId | (number & {}) | undefined;
+        /** Chain slug (e.g. `'solana'`, `'base'`), used when `chainId` is absent or unknown. */
+        chain?: ChainSlug | (string & {}) | undefined;
+      }
+    | {
+        /** EVM chain ID (e.g. `8453`). Takes precedence over `chain`. */
+        chainId?: ChainId | (number & {}) | undefined;
+        /** Chain slug (e.g. `'solana'`, `'base'`), used when `chainId` is absent or unknown. */
+        chain: ChainSlug | (string & {}) | undefined;
+      }
+  );
+
+/** Props of {@link CoinIcon}: by ticker, or by contract address and chain. */
+export type CoinIconAnyProps = CoinIconProps | CoinIconAddressProps;
 
 export interface WalletIconProps extends DynamicIconProps<WalletVariant> {
   /**
@@ -147,13 +188,16 @@ export const ChainIcon = /* @__PURE__ */ createDynamicIcon<ChainIconProps>({
   identifiers: ['chainId', 'name'],
 });
 
-/** Lazily loads a coin icon by ticker symbol. */
-export const CoinIcon = /* @__PURE__ */ createDynamicIcon<CoinIconProps>({
+/**
+ * Lazily loads a coin icon by ticker symbol, or by contract address and
+ * chain (with `symbol` as the fallback).
+ */
+export const CoinIcon = /* @__PURE__ */ createDynamicIcon<CoinIconAnyProps>({
   displayName: 'CoinIcon',
-  resolve: props => resolveTicker(props.symbol),
+  resolve: resolveCoin,
   imports: coinImports,
   variants: coinVariants,
-  identifiers: ['symbol'],
+  identifiers: ['symbol', 'address', 'chainId', 'chain'],
 });
 
 /** Lazily loads a wallet icon by name or connector id. */

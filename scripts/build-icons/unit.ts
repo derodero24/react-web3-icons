@@ -103,6 +103,12 @@ interface UnitBase extends LookupKeys {
   readonly name: string;
   readonly source?: readonly string[];
   readonly notes?: readonly string[];
+  /**
+   * Contract addresses of a coin, keyed by the export name of the chain
+   * icon they are deployed on (`{ "Base": ["0x8335…"] }`); see
+   * `scripts/build-icons/addresses.ts`. Coin units with tickers only.
+   */
+  readonly addresses?: Readonly<Record<string, readonly string[]>>;
 }
 
 interface ArtworkFields extends UnitBase {
@@ -394,6 +400,17 @@ const BASE: Schema<UnitBase> = {
   name: identifier,
   source: optional(lines),
   notes: optional(lines),
+  addresses: optional(
+    recordOf(
+      identifier,
+      arrayOf(
+        text(
+          /^[0-9A-Za-z][0-9A-Za-z:._-]*$/,
+          'a contract address or token identifier',
+        ),
+      ),
+    ),
+  ),
   ...LOOKUP_KEYS,
 };
 
