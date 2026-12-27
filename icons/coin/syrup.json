@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Syrup",
+  "source": [
+    "re-export of Maple — see src/defi/Maple.tsx"
+  ],
+  "notes": [
+    "The SYRUP token logo is the Maple mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the defi icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../defi/Maple",
+    "exports": [
+      {
+        "of": "Maple",
+        "as": "Syrup"
+      },
+      {
+        "of": "MapleMono",
+        "as": "SyrupMono"
+      }
+    ]
+  },
+  "tickers": [
+    "SYRUP"
+  ]
+}

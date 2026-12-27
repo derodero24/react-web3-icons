@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Linea",
+  "source": [
+    "re-export of Linea — see src/chain/Linea.tsx"
+  ],
+  "notes": [
+    "The LINEA token logo is the Linea mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the chain icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../chain/Linea",
+    "exports": [
+      {
+        "of": "Linea",
+        "as": "Linea"
+      },
+      {
+        "of": "LineaMono",
+        "as": "LineaMono"
+      }
+    ]
+  },
+  "tickers": [
+    "LINEA"
+  ]
+}
