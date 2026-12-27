@@ -7,5 +7,7 @@
  * chunk `<CoinIcon address>` loads for this chain.
  */
 export const addresses: Readonly<Record<string, string>> = {
+  '0x5947bb275c521040051d82396192181b413227a3': 'Link',
+  '0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7': 'Usdt',
   '0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e': 'Usdc',
 };

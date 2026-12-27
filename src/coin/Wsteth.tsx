@@ -1,8 +1,10 @@
 import { createIcon } from '../utils';
 
 // Source: https://lido.fi/static/LIDO_press_kit.zip (official press kit: Lido/Tokens/wstETH/wstETH.svg)
+// Source: https://docs.lido.fi/deployed-contracts/ (Lido's deployed contracts; checked 2026-12-27)
 // Colored: the official wstETH token file unchanged (the white faceted drop, in opacity tiers 1 / 0.6 / 0.2, on a #00A3FF disc drawn as an 80x80 rect with rx 40); its clip-path is the same disc and clips nothing, so it is left out. Lido publishes wstETH only on this disc (a white drop has no stand-alone form), so the disc is the base icon and there is no separate Circle variant
 // Mono: the disc in currentColor with the drop knocked out (fill-rule=evenodd); each facet drawn at an opacity tier below 1 is filled back at the complement (0.6 -> 0.4, 0.2 -> 0.8), so the facets read as in the coloured token
+// Addresses: the Ethereum wstETH contract. The bridged wstETH tokens on L2s are left out for now
 /** Wsteth coin icon (colored). */
 export const Wsteth = /* @__PURE__ */ createIcon(
   'Wsteth',

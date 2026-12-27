@@ -8,4 +8,5 @@
  */
 export const addresses: Readonly<Record<string, string>> = {
   '0x29219dd400f2bf60e5a23d13be72b486d4038894': 'Usdc',
+  '0x71052bae71c25c78e37fd12e5ff1101a71d9018f': 'Link',
 };

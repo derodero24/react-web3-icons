@@ -2,9 +2,11 @@ import { createIcon } from '../utils';
 
 // Source: https://tether.to/en/ (official site: the Tether mark of the header logo, inline SVG)
 // Source: https://tether.to/files/logos.zip (official logo kit: logoCircle.svg)
+// Source: https://tether.to/en/supported-protocols/ (Tether's list of USD₮ contracts; checked 2026-12-27)
 // Colored: the mark (first path, #009393, evenodd) of the official header lockup served inline on tether.to (viewBox 0 0 184 41), path unchanged without the wordmark, placed on the 64 grid; tether.to/apple-touch-icon.png uses the same #009393
 // Mono: the same path in currentColor
 // Circle / CircleMono: the official token icon logoCircle.svg from Tether's logo kit (tether.to/files/logos.zip; also served at tether.to/images/logoCircle.svg): the white mark on a #009393 disc, paths unchanged and filling the 64 grid. It replaces a legacy #26A17B composite. CircleMono is the disc in currentColor with the mark knocked out (one evenodd path)
+// Addresses: the native USD₮ contracts on Tether's supported-protocols page. USD₮0 (the LayerZero deployment on other chains) is a separate token and is left out, as are Aptos (the page gives two identifiers) and the chains without a chain icon
 /** Usdt coin icon (colored). */
 export const Usdt = /* @__PURE__ */ createIcon(
   'Usdt',
