@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Aster",
+  "kind": "icon",
+  "source": [
+    "https://static.asterdexstatic.com/cloud-futures/static/images/aster/favicon.svg (the favicon of asterdex.com)"
+  ],
+  "notes": [
+    "Colored: the official favicon.svg of asterdex.com (four #FFEDCE to #E6BC8B linear-gradient pieces around the four-pointed star on a #040405 disc), paths unchanged; its four identical gradients are merged into one and renamed, and its clip-path (the same disc) clips nothing, so it is left out. Placed on the 64 grid as a container. It matches the token image on CoinGecko (checked 2026-12-27)",
+    "Mono: the disc in currentColor with the four pieces knocked out (evenodd)"
+  ],
+  "variants": {
+    "": {
+      "file": "aster.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "aster.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "ASTER"
+  ]
+}
