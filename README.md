@@ -233,7 +233,7 @@ addCollection(web3);
 
 Icon names are `<category>-<kebab-name>` (e.g. `chain-ethereum`, `chain-bitcoin`, `wallet-meta-mask`); ticker shorthands are registered as Iconify aliases (e.g. `coin-btc`). For build-time tools such as `unplugin-icons`, load the same JSON as a custom collection ([recipe](docs/iconify.md#unplugin-icons)).
 
-The collections are not yet listed on [Iconify](https://icon-sets.iconify.design/) ([#702](https://github.com/derodero24/react-web3-icons/issues/702)). Once they are, `web3:` and `web3-mono:` icons will also load on demand from the Iconify API without `addCollection`, and `unplugin-icons` / Tailwind plugins will find them in `@iconify/json`. See [docs/iconify.md](docs/iconify.md) for details.
+The collections ship only in this npm package. They are not listed on the public [Iconify](https://icon-sets.iconify.design/) API or in `@iconify/json`, so always register them from `react-web3-icons` as shown above. See [docs/iconify.md](docs/iconify.md) for details.
 
 ### React Server Components (RSC)
 
