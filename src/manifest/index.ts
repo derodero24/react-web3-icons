@@ -372,6 +372,8 @@ export type IconManifestName =
   | 'EulerMono'
   | 'EulerSquare'
   | 'EulerSquareMono'
+  | 'Eurc'
+  | 'EurcMono'
   | 'Exodus'
   | 'ExodusMono'
   | 'Fantom'
@@ -402,6 +404,8 @@ export type IconManifestName =
   | 'GeminiMono'
   | 'GeminiSquare'
   | 'GeminiSquareMono'
+  | 'Gho'
+  | 'GhoMono'
   | 'Gmx'
   | 'GmxMono'
   | 'Gno'
@@ -858,6 +862,8 @@ export type IconManifestName =
   | 'TrustWalletSquareMono'
   | 'Trx'
   | 'TrxMono'
+  | 'Tusd'
+  | 'TusdMono'
   | 'Uni'
   | 'UniMono'
   | 'Unichain'
@@ -882,6 +888,8 @@ export type IconManifestName =
   | 'UsdtCircle'
   | 'UsdtCircleMono'
   | 'UsdtMono'
+  | 'Usdtb'
+  | 'UsdtbMono'
   | 'Velo'
   | 'VeloMono'
   | 'Velodrome'
@@ -922,6 +930,8 @@ export type IconManifestName =
   | 'WstethMono'
   | 'X2Y2'
   | 'X2Y2Mono'
+  | 'Xaut'
+  | 'XautMono'
   | 'Xlm'
   | 'XlmMono'
   | 'Xmr'
@@ -2136,6 +2146,14 @@ const coin: readonly IconManifestEntry[] = [
   },
   { name: 'EulMono', category: 'coin' },
   {
+    name: 'Eurc',
+    category: 'coin',
+    ticker: 'EURC',
+    variants: ['', 'Mono'],
+    brandColor: '#0b53bf',
+  },
+  { name: 'EurcMono', category: 'coin' },
+  {
     name: 'Fdusd',
     category: 'coin',
     ticker: 'FDUSD',
@@ -2192,6 +2210,14 @@ const coin: readonly IconManifestEntry[] = [
   { name: 'FraxMono', category: 'coin' },
   { name: 'Ftm', category: 'coin', deprecated: true },
   { name: 'FtmMono', category: 'coin', deprecated: true },
+  {
+    name: 'Gho',
+    category: 'coin',
+    ticker: 'GHO',
+    variants: ['', 'Mono'],
+    brandColor: '#28d358',
+  },
+  { name: 'GhoMono', category: 'coin' },
   {
     name: 'Gmx',
     category: 'coin',
@@ -2428,6 +2454,9 @@ const coin: readonly IconManifestEntry[] = [
   },
   { name: 'MntMono', category: 'coin' },
   { name: 'MntSquare', category: 'coin' },
+];
+
+const coin2: readonly IconManifestEntry[] = [
   { name: 'MntSquareMono', category: 'coin' },
   {
     name: 'Mode',
@@ -2444,9 +2473,6 @@ const coin: readonly IconManifestEntry[] = [
     variants: ['', 'Mono', 'Circle', 'CircleMono'],
     brandColor: '#6e54ff',
   },
-];
-
-const coin2: readonly IconManifestEntry[] = [
   { name: 'MonadCircle', category: 'coin' },
   { name: 'MonadCircleMono', category: 'coin' },
   { name: 'MonadMono', category: 'coin' },
@@ -2791,6 +2817,14 @@ const coin2: readonly IconManifestEntry[] = [
   },
   { name: 'TrxMono', category: 'coin' },
   {
+    name: 'Tusd',
+    category: 'coin',
+    ticker: 'TUSD',
+    variants: ['', 'Mono'],
+    brandColor: '#1a5aff',
+  },
+  { name: 'TusdMono', category: 'coin' },
+  {
     name: 'Uni',
     category: 'coin',
     ticker: 'UNI',
@@ -2834,6 +2868,14 @@ const coin2: readonly IconManifestEntry[] = [
   { name: 'UsdtCircle', category: 'coin' },
   { name: 'UsdtCircleMono', category: 'coin' },
   { name: 'UsdtMono', category: 'coin' },
+  {
+    name: 'Usdtb',
+    category: 'coin',
+    ticker: 'USDTB',
+    variants: ['', 'Mono'],
+    brandColor: '#000000',
+  },
+  { name: 'UsdtbMono', category: 'coin' },
   {
     name: 'Velo',
     category: 'coin',
@@ -2898,6 +2940,14 @@ const coin2: readonly IconManifestEntry[] = [
     brandColor: '#00a3ff',
   },
   { name: 'WstethMono', category: 'coin' },
+  {
+    name: 'Xaut',
+    category: 'coin',
+    ticker: 'XAUT',
+    variants: ['', 'Mono'],
+    brandColor: '#d3b25b',
+  },
+  { name: 'XautMono', category: 'coin' },
   {
     name: 'Xlm',
     category: 'coin',

@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Gho",
+  "kind": "icon",
+  "source": [
+    "https://github.com/aave/interface/blob/main/public/icons/tokens/gho.svg (the GHO token icon of the official Aave app)"
+  ],
+  "notes": [
+    "Colored: the GHO token icon of the Aave app (#28D358 disc under the white G with two eyes), paths unchanged with the class styles inlined; placed on the 64 grid as a container. The app shows GHO only on this disc, so the disc is the base icon and there is no separate Circle variant",
+    "Mono: the disc in currentColor with the G and the eyes knocked out (evenodd). The disc takes the r=150.426 of the G's tail, which ends on the rim, so no sliver of the tail is left outside the disc"
+  ],
+  "variants": {
+    "": {
+      "file": "gho.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "gho.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "GHO"
+  ]
+}
