@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Zora",
+  "source": [
+    "re-export of Zora — see src/chain/Zora.tsx"
+  ],
+  "notes": [
+    "The ZORA token logo is the Zora mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the chain icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../chain/Zora",
+    "exports": [
+      {
+        "of": "Zora",
+        "as": "Zora"
+      },
+      {
+        "of": "ZoraMono",
+        "as": "ZoraMono"
+      }
+    ]
+  },
+  "tickers": [
+    "ZORA"
+  ]
+}

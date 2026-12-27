@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Arkm",
+  "source": [
+    "re-export of Arkham — see src/tracker/Arkham.tsx"
+  ],
+  "notes": [
+    "The ARKM token logo is the Arkham mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the tracker icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../tracker/Arkham",
+    "exports": [
+      {
+        "of": "Arkham",
+        "as": "Arkm"
+      },
+      {
+        "of": "ArkhamMono",
+        "as": "ArkmMono"
+      }
+    ]
+  },
+  "tickers": [
+    "ARKM"
+  ]
+}

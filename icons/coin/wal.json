@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Wal",
+  "source": [
+    "re-export of Walrus — see src/storage/Walrus.tsx"
+  ],
+  "notes": [
+    "The WAL token logo is the Walrus mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the storage icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../storage/Walrus",
+    "exports": [
+      {
+        "of": "Walrus",
+        "as": "Wal"
+      },
+      {
+        "of": "WalrusMono",
+        "as": "WalMono"
+      }
+    ]
+  },
+  "tickers": [
+    "WAL"
+  ]
+}

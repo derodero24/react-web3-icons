@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Rpl",
+  "source": [
+    "re-export of RocketPool — see src/defi/RocketPool.tsx"
+  ],
+  "notes": [
+    "The RPL token logo is the RocketPool mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the defi icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../defi/RocketPool",
+    "exports": [
+      {
+        "of": "RocketPool",
+        "as": "Rpl"
+      },
+      {
+        "of": "RocketPoolMono",
+        "as": "RplMono"
+      }
+    ]
+  },
+  "tickers": [
+    "RPL"
+  ]
+}
