@@ -141,6 +141,8 @@ export type IconManifestName =
   | 'Basescan'
   | 'BasescanInverted'
   | 'BasescanMono'
+  | 'Bat'
+  | 'BatMono'
   | 'Bch'
   | 'BchMono'
   | 'Bera'
@@ -228,6 +230,8 @@ export type IconManifestName =
   | 'CeloscanMono'
   | 'CeloscanSquare'
   | 'CeloscanSquareMono'
+  | 'Cfx'
+  | 'CfxMono'
   | 'Chainlink'
   | 'ChainlinkMono'
   | 'Chainstack'
@@ -327,6 +331,8 @@ export type IconManifestName =
   | 'DydxSquareMono'
   | 'Eclipse'
   | 'EclipseMono'
+  | 'Egld'
+  | 'EgldMono'
   | 'Eigen'
   | 'EigenLayer'
   | 'EigenLayerMono'
@@ -386,6 +392,8 @@ export type IconManifestName =
   | 'FilMono'
   | 'Flare'
   | 'FlareMono'
+  | 'Flow'
+  | 'FlowMono'
   | 'Flr'
   | 'FlrMono'
   | 'Fluid'
@@ -579,6 +587,8 @@ export type IconManifestName =
   | 'NansenMono'
   | 'Near'
   | 'NearMono'
+  | 'Nexo'
+  | 'NexoMono'
   | 'NftStorage'
   | 'NftStorageMono'
   | 'OKXWallet'
@@ -730,6 +740,8 @@ export type IconManifestName =
   | 'RoutescanMono'
   | 'Rpl'
   | 'RplMono'
+  | 'Rune'
+  | 'RuneMono'
   | 'Safe'
   | 'SafeMono'
   | 'SafeProtocol'
@@ -1916,6 +1928,14 @@ const coin: readonly IconManifestEntry[] = [
   },
   { name: 'BandMono', category: 'coin' },
   {
+    name: 'Bat',
+    category: 'coin',
+    ticker: 'BAT',
+    variants: ['', 'Mono'],
+    brandColor: '#ff4724',
+  },
+  { name: 'BatMono', category: 'coin' },
+  {
     name: 'Bch',
     category: 'coin',
     ticker: 'BCH',
@@ -1993,6 +2013,14 @@ const coin: readonly IconManifestEntry[] = [
     brandColor: '#fcff52',
   },
   { name: 'CeloMono', category: 'coin' },
+  {
+    name: 'Cfx',
+    category: 'coin',
+    ticker: 'CFX',
+    variants: ['', 'Mono'],
+    brandColor: '#2e3ec1',
+  },
+  { name: 'CfxMono', category: 'coin' },
   {
     name: 'Comp',
     category: 'coin',
@@ -2079,6 +2107,14 @@ const coin: readonly IconManifestEntry[] = [
     brandColor: '#6966ff',
   },
   { name: 'DydxMono', category: 'coin' },
+  {
+    name: 'Egld',
+    category: 'coin',
+    ticker: 'EGLD',
+    variants: ['', 'Mono'],
+    brandColor: '#23f7dd',
+  },
+  { name: 'EgldMono', category: 'coin' },
   {
     name: 'Eigen',
     category: 'coin',
@@ -2184,6 +2220,14 @@ const coin: readonly IconManifestEntry[] = [
     brandColor: '#e62058',
   },
   { name: 'FlareMono', category: 'coin' },
+  {
+    name: 'Flow',
+    category: 'coin',
+    ticker: 'FLOW',
+    variants: ['', 'Mono'],
+    brandColor: '#00ef8b',
+  },
+  { name: 'FlowMono', category: 'coin' },
   {
     name: 'Flr',
     category: 'coin',
@@ -2434,6 +2478,9 @@ const coin: readonly IconManifestEntry[] = [
     variants: ['', 'Mono'],
     brandColor: '#f5bd00',
   },
+];
+
+const coin2: readonly IconManifestEntry[] = [
   { name: 'MetMono', category: 'coin' },
   {
     name: 'Metis',
@@ -2454,9 +2501,6 @@ const coin: readonly IconManifestEntry[] = [
   },
   { name: 'MntMono', category: 'coin' },
   { name: 'MntSquare', category: 'coin' },
-];
-
-const coin2: readonly IconManifestEntry[] = [
   { name: 'MntSquareMono', category: 'coin' },
   {
     name: 'Mode',
@@ -2492,6 +2536,14 @@ const coin2: readonly IconManifestEntry[] = [
     brandColor: '#000000',
   },
   { name: 'NearMono', category: 'coin' },
+  {
+    name: 'Nexo',
+    category: 'coin',
+    ticker: 'NEXO',
+    variants: ['', 'Mono'],
+    brandColor: '#0a0d11',
+  },
+  { name: 'NexoMono', category: 'coin' },
   {
     name: 'Okb',
     category: 'coin',
@@ -2618,6 +2670,14 @@ const coin2: readonly IconManifestEntry[] = [
     brandColor: '#f2681d',
   },
   { name: 'RplMono', category: 'coin' },
+  {
+    name: 'Rune',
+    category: 'coin',
+    ticker: 'RUNE',
+    variants: ['', 'Mono'],
+    brandColor: '#33ff99',
+  },
+  { name: 'RuneMono', category: 'coin' },
   {
     name: 'Scr',
     category: 'coin',

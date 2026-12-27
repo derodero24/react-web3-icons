@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 64 64">
+  <g transform="translate(-7.47 -7.12)scale(.28976)">
+    <defs>
+      <linearGradient id="cfx-a" x1="43.14" x2="229.05" y1="-24.91" y2="297.09" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset="0" stop-color="#2e3ec1"/>
+        <stop offset=".09" stop-color="#2b4cba"/>
+        <stop offset=".72" stop-color="#17b38a"/>
+        <stop offset="1" stop-color="#0fdc77"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="136.18" cy="134.97" fill="url(#cfx-a)" rx="109.74" ry="110.38"/>
+    <path fill="#fff" d="m178.94 116.55-42.37 42.82-23.58-23.83 42.37-42.82-18.84-19-61.42 62.07 61.25 61.89 61.41-62.06Z"/>
+  </g>
+</svg>

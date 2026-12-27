@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Bat",
+  "kind": "icon",
+  "source": [
+    "https://basicattentiontoken.org/static-assets/images/bat-logo.svg (official BAT site logo)"
+  ],
+  "notes": [
+    "Colored: the official bat-logo.svg of basicattentiontoken.org (the #FF4724, #9E1F63 and #662D91 faces around the white centre), paths unchanged and placed on the 64 grid; its drop-shadow filter is decoration and is left out. It matches the token image on CoinGecko (checked 2026-12-27)",
+    "Mono: the outline of the three faces as one currentColor path with the centre triangle knocked out (evenodd), so no seams show between the faces"
+  ],
+  "variants": {
+    "": {
+      "file": "bat.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "bat.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "BAT"
+  ]
+}

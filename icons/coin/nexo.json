@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Nexo",
+  "kind": "icon",
+  "source": [
+    "https://static.nexo.com/_v2/common/currencies/NEXO.svg (the NEXO token icon served by nexo.com, as on https://nexo.com/brand)"
+  ],
+  "notes": [
+    "Colored: the official NEXO.svg token icon (the #E1D8C7 Nexo mark on a #0A0D11 disc with a #544B40 rim line), paths unchanged; placed on the 64 grid as a container. The stand-alone mark (nexo-logo-small.svg on nexo.com/brand) is the company logo, so the token disc is the base icon",
+    "Mono: the disc in currentColor with the mark knocked out (evenodd); the thin rim line is shading and is dropped"
+  ],
+  "variants": {
+    "": {
+      "file": "nexo.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "nexo.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "NEXO"
+  ]
+}

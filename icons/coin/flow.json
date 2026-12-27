@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema.json",
+  "name": "Flow",
+  "kind": "icon",
+  "source": [
+    "https://cdn.prod.website-files.com/68d31a0a137e203bcf661ec5/68d31a0a137e203bcf6624f6_flow-logo.svg (the header logo of flow.com)"
+  ],
+  "notes": [
+    "Colored: the symbol of the flow.com header logo (the #00EF8B disc with the white Flow mark and its #00EF8B centre square), paths unchanged without the wordmark; placed on the 64 grid as a container. It matches the token image on CoinGecko (checked 2026-12-27)",
+    "Mono: the disc in currentColor with the white shapes knocked out (evenodd) and the centre square filled back, as in the coloured mark"
+  ],
+  "variants": {
+    "": {
+      "file": "flow.svg",
+      "fill": "none"
+    },
+    "Mono": {
+      "file": "flow.mono.svg",
+      "fill": "currentColor"
+    }
+  },
+  "tickers": [
+    "FLOW"
+  ]
+}
