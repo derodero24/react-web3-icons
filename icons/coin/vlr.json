@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Vlr",
+  "source": [
+    "re-export of Velora — see src/dex/Velora.tsx"
+  ],
+  "notes": [
+    "The VLR token logo is the Velora mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the dex icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../dex/Velora",
+    "exports": [
+      {
+        "of": "Velora",
+        "as": "Vlr"
+      },
+      {
+        "of": "VeloraMono",
+        "as": "VlrMono"
+      }
+    ]
+  },
+  "tickers": [
+    "VLR"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Xvs",
+  "source": [
+    "re-export of Venus — see src/defi/Venus.tsx"
+  ],
+  "notes": [
+    "The XVS token logo is the Venus mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the defi icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../defi/Venus",
+    "exports": [
+      {
+        "of": "Venus",
+        "as": "Xvs"
+      },
+      {
+        "of": "VenusMono",
+        "as": "XvsMono"
+      }
+    ]
+  },
+  "tickers": [
+    "XVS"
+  ]
+}

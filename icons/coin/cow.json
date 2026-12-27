@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Cow",
+  "source": [
+    "re-export of CowProtocol — see src/dex/CowProtocol.tsx"
+  ],
+  "notes": [
+    "The COW token logo is the CowProtocol mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the dex icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../dex/CowProtocol",
+    "exports": [
+      {
+        "of": "CowProtocol",
+        "as": "Cow"
+      },
+      {
+        "of": "CowProtocolMono",
+        "as": "CowMono"
+      }
+    ]
+  },
+  "tickers": [
+    "COW"
+  ]
+}

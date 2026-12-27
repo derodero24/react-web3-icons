@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Ankr",
+  "source": [
+    "re-export of Ankr — see src/node/Ankr.tsx"
+  ],
+  "notes": [
+    "The ANKR token logo is the Ankr mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the node icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../node/Ankr",
+    "exports": [
+      {
+        "of": "Ankr",
+        "as": "Ankr"
+      },
+      {
+        "of": "AnkrMono",
+        "as": "AnkrMono"
+      }
+    ]
+  },
+  "tickers": [
+    "ANKR"
+  ]
+}

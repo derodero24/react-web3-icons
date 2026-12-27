@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Ar",
+  "source": [
+    "re-export of Arweave — see src/storage/Arweave.tsx"
+  ],
+  "notes": [
+    "The AR token logo is the Arweave mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the storage icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../storage/Arweave",
+    "exports": [
+      {
+        "of": "Arweave",
+        "as": "Ar"
+      },
+      {
+        "of": "ArweaveMono",
+        "as": "ArMono"
+      }
+    ]
+  },
+  "tickers": [
+    "AR"
+  ]
+}

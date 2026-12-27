@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Grt",
+  "source": [
+    "re-export of TheGraph — see src/devtool/TheGraph.tsx"
+  ],
+  "notes": [
+    "The GRT token logo is the TheGraph mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the devtool icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../devtool/TheGraph",
+    "exports": [
+      {
+        "of": "TheGraph",
+        "as": "Grt"
+      },
+      {
+        "of": "TheGraphMono",
+        "as": "GrtMono"
+      }
+    ]
+  },
+  "tickers": [
+    "GRT"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema.json",
+  "name": "Band",
+  "source": [
+    "re-export of Band — see src/oracle/Band.tsx"
+  ],
+  "notes": [
+    "The BAND token logo is the Band mark (CoinGecko token image, checked 2026-12-27), so the coin re-exports the oracle icon"
+  ],
+  "kind": "reexport",
+  "reexport": {
+    "from": "../oracle/Band",
+    "exports": [
+      {
+        "of": "Band",
+        "as": "Band"
+      },
+      {
+        "of": "BandMono",
+        "as": "BandMono"
+      }
+    ]
+  },
+  "tickers": [
+    "BAND"
+  ]
+}
