@@ -447,8 +447,8 @@ Sizes are minified and brotli-compressed with React excluded, as reported by `pn
 
 - Import icons by name, from the root or from a category subpath. Both tree-shake equally.
 - In client code, avoid `import * as …` combined with a runtime lookup such as `icons[name]` or `Object.keys(icons)`. The bundler can't tell which icons you use, so it keeps all of them.
-- To pick icons from runtime data (a token list, the connected chain), use the [dynamic components](#dynamic-icon-components). They need a bundler that splits dynamic `import()` into chunks; without code splitting, the dynamic entry inlines every icon it can load (~148 KB).
-- To list or search icons, use the [manifest](#icon-manifest) (~6 KB) instead of a namespace import.
+- To pick icons from runtime data (a token list, the connected chain), use the [dynamic components](#dynamic-icon-components). They need a bundler that splits dynamic `import()` into chunks; without code splitting, the dynamic entry inlines every icon it can load (~149 KB).
+- To list or search icons, use the [manifest](#icon-manifest) (~7 KB) instead of a namespace import.
 
 ## Icon Categories
 
