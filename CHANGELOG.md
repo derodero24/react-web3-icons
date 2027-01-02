@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.2.0
+
+### Minor Changes
+
+- [#990](https://github.com/derodero24/react-web3-icons/pull/990) [`37531db`](https://github.com/derodero24/react-web3-icons/commit/37531db0097ab5f4200a868f3be96397f998171c) Thanks [@derodero24](https://github.com/derodero24)! - Look up coin icons by contract address ([#987](https://github.com/derodero24/react-web3-icons/issues/987)). `<CoinIcon>` takes `address` with `chainId` (EVM) or `chain` (a chain slug), and falls back to `symbol` for an address it does not know: `<CoinIcon chainId={8453} address="0x8335…" />`. An address without a chain is a type error. The addresses load per chain, in their own chunk. `react-web3-icons/meta` exports the same data as `COIN_ADDRESS_TO_NAME` (chain → address → coin) with the `CoinAddressChain` type. The first data is Circle's native USDC on 20 chains; more tokens follow.
+
+- [#997](https://github.com/derodero24/react-web3-icons/pull/997) [`0f92bac`](https://github.com/derodero24/react-web3-icons/commit/0f92bac7ea0f03250fb55d3eee96e64805f1a08a) Thanks [@derodero24](https://github.com/derodero24)! - `<CoinIcon address>` and `COIN_ADDRESS_TO_NAME` know more tokens ([#987](https://github.com/derodero24/react-web3-icons/issues/987)): USDT on 7 chains (Tether's own list), LINK on 35 chains (Chainlink's list), and stETH and wstETH on Ethereum (Lido's deployed contracts).
+
+- [#996](https://github.com/derodero24/react-web3-icons/pull/996) [`09e4998`](https://github.com/derodero24/react-web3-icons/commit/09e499820c3d3ececf4d2e32ad38dc0fa191ff94) Thanks [@derodero24](https://github.com/derodero24)! - Add `Aster` and `Virtual` ([#986](https://github.com/derodero24/react-web3-icons/issues/986)), each with its mono variant, looked up by the tickers `ASTER` and `VIRTUAL`. The artwork is the logo files of asterdex.com and virtuals.io.
+
+- [#991](https://github.com/derodero24/react-web3-icons/pull/991) [`a06427b`](https://github.com/derodero24/react-web3-icons/commit/a06427bde93478e7e8dd3489aae39b761ac2d6c0) Thanks [@derodero24](https://github.com/derodero24)! - Look up 24 more tokens by ticker: ENS, GRT, AR, WAL, ANKR, API3, BAND, RED, RPL, XVS, SPK, SYRUP, FLUID, MET, COW, VLR, EKUBO, HOP, TNSR, ARKM, LINEA, ZORA, MODE and ES. Each token's logo is its protocol's own mark, so `react-web3-icons/coin` re-exports the existing icon under the ticker name (`Ens`, `Grt`, `Ar`, …), and `<CoinIcon symbol>` and `TICKER_TO_COIN` resolve them.
+
+- [#994](https://github.com/derodero24/react-web3-icons/pull/994) [`621d03e`](https://github.com/derodero24/react-web3-icons/commit/621d03ed29d1cdc52f347c6bf89b5ef97ee26d4e) Thanks [@derodero24](https://github.com/derodero24)! - Add five stablecoins and tokenized gold ([#986](https://github.com/derodero24/react-web3-icons/issues/986)): `Eurc`, `Gho`, `Tusd`, `Usdtb` and `Xaut`, each with its mono variant, looked up by the tickers `EURC`, `GHO`, `TUSD`, `USDTB` and `XAUT`. The artwork comes from the issuers' own files (Circle's brand kit, the Aave app, tusd.io, ethena.fi and Tether's logo kit).
+
+- [#993](https://github.com/derodero24/react-web3-icons/pull/993) [`e56397d`](https://github.com/derodero24/react-web3-icons/commit/e56397dd7d19d18f4504ffa74cd1b6056ad0e496) Thanks [@derodero24](https://github.com/derodero24)! - Add Lido's staked ETH tokens and Sky's savings USDS ([#986](https://github.com/derodero24/react-web3-icons/issues/986)): `Steth` (with `StethCircle`), `Wsteth` and `Susds`, each with its mono variants, looked up by the tickers `STETH`, `WSTETH` and `SUSDS`. The artwork is the token files from Lido's press kit and the Sky app.
+
+- [#995](https://github.com/derodero24/react-web3-icons/pull/995) [`838035d`](https://github.com/derodero24/react-web3-icons/commit/838035dbffdde98814457339c81487547a0d70de) Thanks [@derodero24](https://github.com/derodero24)! - Add six top market-cap coins ([#986](https://github.com/derodero24/react-web3-icons/issues/986)): `Bat`, `Cfx`, `Egld`, `Flow`, `Nexo` and `Rune`, each with its mono variant, looked up by the tickers `BAT`, `CFX`, `EGLD`, `FLOW`, `NEXO` and `RUNE`. The artwork comes from each project's own files.
+
 ## 5.1.0
 
 ### Minor Changes
